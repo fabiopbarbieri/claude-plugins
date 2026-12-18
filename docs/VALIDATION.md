@@ -33,7 +33,7 @@ o `validate` checa os tipos de todo arquivo TypeScript em `hooks/`, `types/` e
 `tests/` com as opções do próprio Claude (`strict`, `noUncheckedIndexedAccess`),
 sem ler o `tsconfig.json`; as fixtures Angular em `tests/dependencies` levam
 `// @ts-nocheck`, porque os tipos delas só existem na instalação do gate Karma.
-Na CI, o `--strict` roda com a 2.1.334, cujos tipos têm o compare-and-set do `$.store` e o `unload`; a 2.1.323 e a 2.1.301, a versão mais antiga exercitada, rodam o `validate` sem `--strict` e o `plugin test`.
+Na CI, o `--strict` roda com a 2.1.334, cujos tipos têm o compare-and-set do `$.store` e o `unload`, e com a 2.1.352, a atual em 17/12/2026 (antes da 2.1.349 o `plugin test` podia perder o fim de um relatório longo); a 2.1.323 e a 2.1.301, a versão mais antiga exercitada, rodam o `validate` sem `--strict` e o `plugin test`.
 
 Escolha o Node do coletor por `PATH` ou `TEST_PROGRESS_NODE`. Os scripts de
 desenvolvimento usam Python 3.10+; isso não adiciona Python ao bootstrap do plugin.
