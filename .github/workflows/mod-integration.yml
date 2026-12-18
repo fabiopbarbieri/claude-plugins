@@ -21,6 +21,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Current engine (npm latest on 2026-12-17). Before 2.1.349 `plugin test` could lose the end of a long
+          # report, hiding the totals or showing passing tests as failed, so this row's report is the complete one.
+          - cli: 2.1.352
+            strict: true
           # Strict gate: the manifest's engines range and the type check of hooks/ and tests/ against the
           # newest API the Mod uses (2.1.334: the store's compare-and-set and session.end's unload).
           - cli: 2.1.334
