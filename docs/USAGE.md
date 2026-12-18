@@ -179,6 +179,12 @@ configurado precisa ser absoluto; não há expansão de shell nem criação auto
 Ausência equivale a templates vazios. Não são lidos settings, tokens ou outros
 arquivos pessoais do Claude.
 
+**A partir do Claude Code 2.1.347**, com `CLAUDE_CONFIG_DIR` definido, o Claude
+deixa de carregar as instruções de `~/.claude`. Para mantê-las, acrescente
+`@~/.claude/CLAUDE.md` ao `CLAUDE.md` da pasta configurada e ligue o `rules`
+dela a `~/.claude/rules`
+([changelog](https://code.claude.com/docs/en/changelog)). O local do registry não muda.
+
 ```json
 {
   "schemaVersion": 1,

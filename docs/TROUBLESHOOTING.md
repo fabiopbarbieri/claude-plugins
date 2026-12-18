@@ -19,6 +19,7 @@ consulte novamente antes de outro start. Não existe `/test-progress doctor`.
 | Configuração global inválida | JSON, schemaVersion 1, modules e limite 1 MiB | Corrija o cadastro local; outra versão, estrutura mista ou ID inseguro bloqueiam todos os starts |
 | `all` falha mas um ID funciona | Diagnósticos de cada módulo, inclusive declarações malformadas | Corrija ou desative explicitamente o módulo; preflight de all deve passar por inteiro |
 | Template indisponível | `extends`, registry schemaVersion 1 e CLAUDE_CONFIG_DIR absoluto | Corrija a referência/fonte; standalone não depende do registry |
+| Instruções de `~/.claude` sumiram com CLAUDE_CONFIG_DIR definido | Claude Code 2.1.347+ | Mudança do Claude, não do plugin; veja como mantê-las em [USAGE](USAGE.md#templates-pessoais-opcionais) |
 | Node do app ausente/divergente | runtime, `.nvmrc` próxima do cwd, descriptor selecionado | Disponibilize a versão local; prefira command iniciando por `node`; não altere .nvmrc só para satisfazer o coletor |
 | Python/Ruby/Rails procura Node | `runtime` efetivo, inclusive template | Configure `inherit`; ID/linguagem não selecionam runtime |
 | Executável/adaptador indisponível | PATH efetivo, cwd, paths da instalação | Corrija o primeiro executável e o caminho do adapter; reconsulte paths após upgrade |
