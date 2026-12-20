@@ -7,6 +7,7 @@ All notable changes to agents-progress. The project follows [Semantic Versioning
 ### Changed
 
 - The mod moved to the [claude-plugins](https://github.com/fabiopbarbieri/claude-plugins) repository and its marketplace is now `fabio-claude-plugins`, so it installs as `agents-progress@fabio-claude-plugins`. The old repository is archived: an install from it gets no new versions until it is moved (see *Moving from the old repository* in the README).
+- The CI workflow now runs `validate --strict` and `plugin test` on Claude Code `2.1.352` instead of `2.1.340`, next to the declared floor `2.1.337`. Claude Code 2.1.349 fixed `plugin test` losing the end of long reports.
 
 ## [2.0.0] - 2026-12-09
 
