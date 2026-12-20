@@ -1,0 +1,65 @@
+name: Mod integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mod-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-mod:
+    name: Claude ${{ matrix.cli }} native mod tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Current engine (npm latest on 2026-12-17). Before 2.1.349 `plugin test` could lose the end of a long
+          # report, hiding the totals or showing passing tests as failed, so this row's report is the complete one.
+          - cli: 2.1.352
+            strict: true
+          # Strict gate: the manifest's engines range and the type check of hooks/ and tests/ against the
+          # newest API the Mod uses (2.1.334: the store's compare-and-set and session.end's unload).
+          - cli: 2.1.334
+            strict: true
+          # First engine that reads engines. Its types predate the 2.1.333 API, so it runs without --strict.
+          - cli: 2.1.323
+            strict: false
+          # Oldest exercised test kit. Its validate does not know engines, so it runs without --strict.
+          - cli: 2.1.301
+            strict: false
+    env:
+      DISABLE_UPDATES: '1'
+      DISABLE_AUTOUPDATER: '1'
+      CLI_VERSION: ${{ matrix.cli }}
+      STRICT: ${{ matrix.strict }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      # Official npm distribution; isolated prefix, no project/global dependency.
+      # https://code.claude.com/docs/en/setup#install-with-npm
+      - name: Install pinned Claude CLI in runner temporary directory
+        run: npm install --prefix "$RUNNER_TEMP/claude-cli" --no-audit --no-fund --save-exact "@anthropic-ai/claude-code@$CLI_VERSION"
+      # Native test kit needs no account, API key, model, or network call.
+      # https://code.claude.com/docs/en/plugins/mods/test
+      - name: Validate manifest and native mod behavior
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude-test-config"
+          cli="$RUNNER_TEMP/claude-cli/node_modules/.bin/claude"
+          test "$("$cli" --version)" = "$CLI_VERSION (Claude Code)"
+          strict=()
+          if [ "$STRICT" = true ]; then strict=(--strict); fi
+          "$cli" plugin validate . "${strict[@]}"
+          "$cli" plugin validate .claude-plugin/plugin.json "${strict[@]}"
+          "$cli" plugin test .

@@ -1,0 +1,267 @@
+# Version updates start only after this file reaches the default branch.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "maven"
+    directories:
+      - "/adapters/junit"
+      - "/tests/dependencies/junit"
+    ignore:
+      # Built from this checkout, not a third-party Maven Central artifact.
+      - dependency-name: "local.claude:test-progress-listener"
+      # JUnit 5 stays supported: JUnit 6 (Platform 6) needs Java 17 bytecode
+      # and would leave the JUnit 5 contract untested.
+      - dependency-name: "org.junit:junit-bom"
+        versions: ["[6,)"]
+      - dependency-name: "org.junit.platform:*"
+        versions: ["[6,)"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "pip"
+    directory: "/tests/dependencies/python310"
+    ignore:
+      # Keep the oldest pytest line covered in CI (pytest 7+ is supported).
+      - dependency-name: "pytest"
+        versions: [">= 8.4"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "pip"
+    directory: "/tests/dependencies/python314"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "bundler"
+    directory: "/tests/dependencies/rspec"
+    ignore:
+      # The adapter contract is RSpec Core 3.13.x.
+      - dependency-name: "rspec*"
+        versions: [">= 3.14"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "bundler"
+    directory: "/tests/dependencies/rails72"
+    ignore:
+      # Each Rails CI job stays in its series; this one also pins the
+      # Minitest floor (5.20.0) declared as the minimum supported version.
+      - dependency-name: "rails"
+        versions: [">= 7.3"]
+      - dependency-name: "minitest"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "bundler"
+    directory: "/tests/dependencies/rails80"
+    ignore:
+      - dependency-name: "rails"
+        versions: [">= 8.1"]
+      # Minitest 6 has its own job (rails81-minitest6).
+      - dependency-name: "minitest"
+        versions: [">= 6"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "bundler"
+    directory: "/tests/dependencies/rails81"
+    ignore:
+      - dependency-name: "rails"
+        versions: [">= 8.2"]
+      - dependency-name: "minitest"
+        versions: [">= 6"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "bundler"
+    directory: "/tests/dependencies/rails81-minitest6"
+    ignore:
+      - dependency-name: "rails"
+        versions: [">= 8.2"]
+      # Minitest 6 job; 7+ is outside the supported range.
+      - dependency-name: "minitest"
+        versions: ["< 6", ">= 7"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/tests/dependencies/angular9"
+    ignore:
+      # The Angular 9 toolchain is frozen: it runs on Node 12 / npm 6 with a
+      # lockfileVersion 1, and any update here (even security fixes) pulls a newer
+      # Angular builder and rewrites the lock. This also blocks Dependabot
+      # security PRs for this directory; the alerts stay open for review.
+      - dependency-name: "*"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "npm"
+    directory: "/tests/dependencies/angular18"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Keep the fixture on Angular 18. update-types does not stop security
+      # PRs (e.g. a vite fix that pulls build-angular 21); a versions ignore does.
+      - dependency-name: "@angular*"
+        versions: [">= 19.0.0"]
+      # Angular 18 peer ranges: TypeScript >=5.4 <5.6, zone.js ~0.14.
+      - dependency-name: "typescript"
+        versions: [">= 5.6.0"]
+      - dependency-name: "zone.js"
+        versions: [">= 0.15.0"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/tests/dependencies/playwright/versions/minimum"
+    ignore:
+      # Frozen at the oldest supported Playwright Test; updating it would move
+      # the declared minimum instead of testing it.
+      - dependency-name: "*"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+  - package-ecosystem: "npm"
+    directory: "/tests/dependencies/playwright/versions/latest"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
