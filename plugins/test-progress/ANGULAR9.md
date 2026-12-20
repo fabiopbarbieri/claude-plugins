@@ -29,7 +29,7 @@ Se instalou pelo marketplace, abra o Claude normalmente no diretório do app.
 Para um checkout local, mantenha seu ambiente habitual e carregue o Mod:
 
 ```bash
-bash /caminho/absoluto/claude-test-progress/launch.sh
+bash /caminho/absoluto/claude-plugins/plugins/test-progress/launch.sh
 ```
 
 O coletor procura os executáveis `node` no PATH e usa o primeiro disponível com
@@ -63,7 +63,7 @@ exatamente um seletor. Seu conteúdo não é executado.
 Também funciona ao carregar diretamente:
 
 ```bash
-claude --plugin-dir /caminho/absoluto/claude-test-progress
+claude --plugin-dir /caminho/absoluto/claude-plugins/plugins/test-progress
 ```
 
 `CLAUDE_BIN=/caminho/do/claude` é opcional no launcher. Para escolher explicitamente
@@ -72,7 +72,7 @@ deve ser 14+ e um override inválido causa erro. O fluxo normal dispensa ambos.
 Para inspecionar a descoberta sem iniciar um job:
 
 ```bash
-bash /caminho/absoluto/claude-test-progress/runtime/resolve-node.sh project --cwd "$PWD"
+bash /caminho/absoluto/claude-plugins/plugins/test-progress/runtime/resolve-node.sh project --cwd "$PWD"
 ```
 
 Troque `project` por `collector` para consultar o Node do coletor. A resposta
@@ -87,7 +87,7 @@ array `reporters`. Preserve todos os valores atuais:
 
 ```js
 // Acrescente dentro do array plugins que o app já usa:
-require('/caminho/absoluto/claude-test-progress/adapters/karma/reporter.cjs')
+require('/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/karma/reporter.cjs')
 
 // Acrescente dentro do array reporters:
 'claude-test-progress'

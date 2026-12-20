@@ -42,19 +42,32 @@
 No prompt de uma sessão do Claude Code no terminal:
 
 ```
-/plugin install agents-progress --marketplace fabiopbarbieri/agents-progress
+/plugin install agents-progress --marketplace fabiopbarbieri/claude-plugins
 ```
 
 Responda `y` para adicionar o marketplace e escolha um escopo. Ou, de um shell:
 
 ```bash
-claude plugin marketplace add fabiopbarbieri/agents-progress
-claude plugin install agents-progress@agents-progress
+claude plugin marketplace add fabiopbarbieri/claude-plugins
+claude plugin install agents-progress@fabio-claude-plugins
 ```
 
 - **Claude Code 2.1.337 ou posterior.** Declarado em `engines["claude-code"]` em `.claude-plugin/plugin.json`; veja [Versões do Claude Code](#versões-do-claude-code).
 - **App desktop.** Ele não tem o comando `/plugin`: instale pelo terminal, e o mod carrega também nas sessões locais do app.
 - **As opções são opcionais.** A instalação pode avisar que não estão definidas; os padrões valem até você mudá-las em `/config`.
+
+### Migrar do repositório antigo
+
+Até dezembro de 2026 o mod vinha de `fabiopbarbieri/agents-progress`. Esse repositório está arquivado e não recebe versões novas. Para trocar a instalação:
+
+```bash
+claude plugin uninstall agents-progress@agents-progress
+claude plugin marketplace remove agents-progress
+claude plugin marketplace add fabiopbarbieri/claude-plugins
+claude plugin install agents-progress@fabio-claude-plugins
+```
+
+As opções alteradas em `/config` pertencem à instalação antiga: defina-as de novo.
 
 ## Como funciona
 
@@ -178,20 +191,22 @@ Para trabalhar nele, adicione seu clone como marketplace (`claude plugin marketp
 
 ### Verificações
 
+Em `plugins/agents-progress`:
+
 ```bash
 claude plugin validate . --strict
 claude plugin test .
 npx -p typescript@5 tsc -p .
 python3 -I scripts/check-consistency.py
-GITLEAKS_BIN=<caminho> bash scripts/scan-secrets.sh
+GITLEAKS_BIN=<caminho> bash ../../scripts/scan-secrets.sh
 ```
 
-O [workflow de CI](.github/workflows/ci.yml) roda essas verificações em todo pull request e em todo push na `main`, a checagem de tipos pelo `validate --strict`. Ele não bloqueia o merge.
+O [workflow do agents-progress](../../.github/workflows/agents-progress.yml) roda essas verificações em todo push na `main` e em todo pull request que toca o plugin, a checagem de tipos pelo `validate --strict`. Ele não bloqueia o merge; os [checks do repositório](../../.github/workflows/repository.yml), com a varredura de segredos, bloqueiam.
 
 - `claude plugin test` roda `tests/*.test.ts` no host do próprio engine, nas superfícies terminal e desktop; `tests/kit.ts` faz o papel do engine por baixo do mod. Ele confere os hooks e as árvores que eles devolvem, não como uma superfície as pinta.
 - `validate --strict` checa os tipos de `hooks/` e `tests/` contra os tipos da API do engine e falha em qualquer aviso ou erro de tipo. `tests/kit.ts` monta requisições de render completas (`BAND`, `PANE`) para os testes passarem nessa checagem.
 - A CI roda `validate --strict` e `plugin test` tanto no Claude Code 2.1.340 quanto no piso declarado 2.1.337.
-- `scripts/check-consistency.py` confere se a versão do `plugin.json` é a seção datada mais nova do changelog, se os dois READMEs listam as mesmas versões a partir do piso de `engines` e se toda versão em que `hooks/register.tsx` se baseia tem uma linha. `scripts/scan-secrets.sh` roda o Gitleaks na árvore e no histórico.
+- `scripts/check-consistency.py` confere se a versão do `plugin.json` é a seção datada mais nova do changelog, se os dois READMEs listam as mesmas versões a partir do piso de `engines` e se toda versão em que `hooks/register.tsx` se baseia tem uma linha. `scripts/scan-secrets.sh`, na raiz do repositório, roda o Gitleaks na árvore e no histórico.
 - `scripts/readme-images/build.sh` redesenha as imagens de `assets/` a partir da saída do próprio mod para um fluxo de exemplo (precisa de Python 3, Chrome headless e ImageMagick).
 - `tsc` lê os tipos da API que o engine deixa em `.claude-plugin/types/` (ignorado pelo Git) quando uma sessão interativa carrega o mod da pasta dele, como faz `claude --plugin-dir .`; uma execução `claude -p` não os deixa. Cobre só `hooks/` e `types/`.
 
@@ -203,7 +218,7 @@ O [workflow de CI](.github/workflows/ci.yml) roda essas verificações em todo p
 - **Minor**: um recurso que mantém tudo isso funcionando.
 - **Patch**: uma correção, um ganho de desempenho ou uma mudança de documentação.
 
-Para lançar: mova `version`, adicione a seção ao [`CHANGELOG.md`](CHANGELOG.md), commite, depois `claude plugin tag . --push` (tag `agents-progress--v<version>`) e uma release no GitHub a partir dessa seção.
+Para lançar: mova `version`, adicione a seção ao [`CHANGELOG.md`](CHANGELOG.md), integre na `main` por pull request e rode `claude plugin tag . --push` nesta pasta (tag `agents-progress--v<version>`) e uma release no GitHub a partir dessa seção.
 
 ## Créditos
 

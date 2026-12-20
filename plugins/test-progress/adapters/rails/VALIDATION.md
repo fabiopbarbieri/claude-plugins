@@ -19,7 +19,7 @@ mesma ordem com seed fixo, resultados e cancelamento no coletor, `Interrupt`,
 skip seguido de erro em teardown e falhas de load/boot. O total permanece
 desconhecido nos encerramentos incompletos.
 
-O workflow [Rails adapter](../../.github/workflows/rails.yml) cobre Linux com
+O workflow [Rails adapter](../../../../.github/workflows/test-progress-rails.yml) cobre Linux com
 Rails 7.2.4/Ruby 3.3/Minitest 5.20.0, Rails 8.0.5.1/Ruby 3.4/Minitest 5.27.0
 e Rails 8.1.4/Ruby 3.4 com Minitest 5.27.0 e 6.0.6. O estado de cada execução do GitHub Actions é a evidência de CI;
 a presença do workflow não significa que uma execução passou.

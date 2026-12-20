@@ -20,7 +20,7 @@ nesta instalação. O caminho mais simples não altera o app: passe o reporter n
 linha de comando, junto de um reporter de console.
 
 ```text
-npx --no-install playwright test --reporter=list,/caminho/absoluto/claude-test-progress/adapters/playwright/reporter.cjs
+npx --no-install playwright test --reporter=list,/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/playwright/reporter.cjs
 ```
 
 `--reporter` na linha de comando **substitui** os reporters do
@@ -30,7 +30,7 @@ array existente no config em vez de usar a flag:
 ```js
 reporter: [
   ['list'],
-  ['/caminho/absoluto/claude-test-progress/adapters/playwright/reporter.cjs']
+  ['/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/playwright/reporter.cjs']
 ]
 ```
 
@@ -48,7 +48,7 @@ Copie e ajuste [config.playwright.example.json](../../config.playwright.example.
   "modules": {
     "e2e": {
       "command": ["npx", "--no-install", "playwright", "test",
-        "--reporter=list,/caminho/absoluto/claude-test-progress/adapters/playwright/reporter.cjs"],
+        "--reporter=list,/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/playwright/reporter.cjs"],
       "cwd": ".",
       "adapter": "events",
       "runtime": "node-project"

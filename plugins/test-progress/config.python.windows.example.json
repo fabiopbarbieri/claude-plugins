@@ -6,7 +6,7 @@
       "runtime": "inherit",
       "command": [
         ".venv\\Scripts\\python.exe",
-        "C:\\ferramentas\\claude-test-progress\\adapters\\python\\run.py",
+        "C:\\ferramentas\\claude-plugins\\plugins\\test-progress\\adapters\\python\\run.py",
         "pytest",
         "-q",
         "tests"

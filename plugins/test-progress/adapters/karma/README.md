@@ -17,7 +17,7 @@ que já existem, substituindo o caminho de exemplo:
 
 ```js
 // Dentro do array plugins existente:
-require('/caminho/absoluto/claude-test-progress/adapters/karma/reporter.cjs')
+require('/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/karma/reporter.cjs')
 
 // Dentro do array reporters existente:
 'claude-test-progress'

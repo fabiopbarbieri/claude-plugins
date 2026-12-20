@@ -11,7 +11,7 @@ nem inicializa uma aplicação Rails. Ruby 3.1+ é o alvo desta integração.
 Localize esta instalação com `/test-progress paths`. No diretório do app:
 
 ```bash
-bundle exec ruby /caminho/claude-test-progress/adapters/ruby/run.rb rspec spec
+bundle exec ruby /caminho/claude-plugins/plugins/test-progress/adapters/ruby/run.rb rspec spec
 ```
 
 Copie e ajuste [config.ruby.example.json](../../config.ruby.example.json) para
@@ -74,7 +74,7 @@ fail-fast, dry-run, retry e saída configurada. Pelo coletor real, observa progr
 antes do fim mesmo com captura de fd e cancela um teste com processo filho.
 `RUBY` pode indicar outro executável no gate. Nenhum teste de app privado é usado.
 
-A matriz Linux em [.github/workflows/ruby.yml](../../.github/workflows/ruby.yml)
+A matriz Linux em [../../.github/workflows/test-progress-ruby.yml](../../../../.github/workflows/test-progress-ruby.yml)
 exercita Ruby 3.1, 3.4 e 4.0. A execução local foi verificada em Ruby 3.4.10 e
 4.0.7 com rspec-core 3.13.6. A matriz publicada é a evidência das demais versões;
 não há aceite nativo Windows nem aceite visual do painel neste escopo.

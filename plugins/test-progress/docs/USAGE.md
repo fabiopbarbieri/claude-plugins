@@ -12,11 +12,11 @@ global do Mod; dependências, ambientes e comandos reais pertencem ao seu app.
 No Claude Code, com acesso SSH GitHub configurado, rode um comando por vez:
 
 ```text
-/plugin marketplace add git@github.com:fabiopbarbieri/claude-test-progress.git
+/plugin marketplace add git@github.com:fabiopbarbieri/claude-plugins.git
 ```
 
 ```text
-/plugin install test-progress@test-progress-marketplace
+/plugin install test-progress@fabio-claude-plugins
 ```
 
 ```text
@@ -25,12 +25,12 @@ No Claude Code, com acesso SSH GitHub configurado, rode um comando por vez:
 
 Depois confira `/test-progress help`, `paths`, `list` e `status`.
 
-O marketplace `test-progress-marketplace` é mantido por este projeto,
+O marketplace `fabio-claude-plugins` é mantido por este projeto,
 independente do catálogo oficial da Anthropic. Pelo terminal:
 
 ```bash
-claude plugin marketplace add git@github.com:fabiopbarbieri/claude-test-progress.git
-claude plugin install test-progress@test-progress-marketplace
+claude plugin marketplace add git@github.com:fabiopbarbieri/claude-plugins.git
+claude plugin install test-progress@fabio-claude-plugins
 ```
 
 Selecione Install nos detalhes do plugin. Ao fechar o painel, o Claude aplica
@@ -41,19 +41,19 @@ Um workspace sem módulos é um estado normal.
 ### Carregar um checkout local
 
 ```bash
-git clone git@github.com:fabiopbarbieri/claude-test-progress.git
-cd claude-test-progress
+git clone git@github.com:fabiopbarbieri/claude-plugins.git
+cd claude-plugins/plugins/test-progress
 claude plugin validate .
 ```
 
 Depois, no diretório do app:
 
 ```bash
-bash /caminho/absoluto/claude-test-progress/launch.sh
+bash /caminho/absoluto/claude-plugins/plugins/test-progress/launch.sh
 ```
 
 O launcher confere o Claude e carrega o plugin com `--plugin-dir`. Também pode
-usar `claude --plugin-dir /caminho/absoluto/claude-test-progress`.
+usar `claude --plugin-dir /caminho/absoluto/claude-plugins/plugins/test-progress`.
 PowerShell 5.1/7: [WINDOWS.md](../WINDOWS.md); aceite nativo requer os gates
 Windows, separado da validação Linux e dos checks estáticos.
 
@@ -259,7 +259,7 @@ substitui o arquivo workspace naquela chamada, sem alterar owner/namespace.
 Caminho relativo é resolvido no workspace; o painel usa o arquivo default.
 
 ```bash
-node /caminho/absoluto/claude-test-progress/runner/cli.mjs start \
+node /caminho/absoluto/claude-plugins/plugins/test-progress/runner/cli.mjs start \
   --cwd /caminho/absoluto/do/app --owner OWNER_CONHECIDO --module api \
   --config config-local.json
 ```
@@ -300,7 +300,7 @@ O estado é separado pelo cwd canônico e owner. Uma sessão nova não adota job
 de outra. Preserve o owner mostrado no modo textual para consultar pelo terminal:
 
 ```bash
-node /caminho/absoluto/claude-test-progress/runner/cli.mjs status \
+node /caminho/absoluto/claude-plugins/plugins/test-progress/runner/cli.mjs status \
   --cwd /caminho/absoluto/do/app --owner OWNER_CONHECIDO --module all
 ```
 
@@ -319,8 +319,8 @@ Em **cada sessão responsável**, consulte status, espere o término ou peça
 pendente. Depois, no terminal, ajustando o escopo instalado:
 
 ```bash
-claude plugin marketplace update test-progress-marketplace
-claude plugin update test-progress@test-progress-marketplace --scope user
+claude plugin marketplace update fabio-claude-plugins
+claude plugin update test-progress@fabio-claude-plugins --scope user
 ```
 
 Recarregue/reabra o Claude, confira help/list/status e reconsulte paths. Ajuste
@@ -336,7 +336,7 @@ Marketplace e checkout são instalações diferentes: confira qual está carrega
 Após a confirmação de encerramento, no terminal:
 
 ```bash
-claude plugin uninstall test-progress@test-progress-marketplace --scope user
+claude plugin uninstall test-progress@fabio-claude-plugins --scope user
 ```
 
 Ajuste o escopo e reabra o Claude. Para checkout, abra sem launcher/`--plugin-dir`.

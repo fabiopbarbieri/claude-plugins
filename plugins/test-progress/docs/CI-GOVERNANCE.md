@@ -1,23 +1,27 @@
 # CI e governança
 
-Repositório público pessoal `fabiopbarbieri/claude-test-progress`, branch `main`.
-Este guia descreve os workflows, a proteção de `main` e as convenções de
+Repositório público pessoal `fabiopbarbieri/claude-plugins`, branch `main`, dividido
+com outros plugins. Este guia descreve os workflows do Test Progress, a proteção de `main` e as convenções de
 contribuição. Resultados e limites de validação ficam em [VALIDATION](VALIDATION.md).
 
 ## Workflows
 
 Todos rodam em runners hospedados, com token `contents: read`, checkout sem
 credenciais persistidas, actions fixadas por SHA, limite de duração e
-cancelamento de runs anteriores da mesma PR ou branch.
+cancelamento de runs anteriores da mesma PR ou branch. Os do Test Progress têm o
+prefixo `test-progress-` e rodam em `plugins/test-progress`. Repository e Quality
+rodam em toda PR, porque têm checks obrigatórios; os demais só nas PRs que tocam o
+plugin ou o próprio workflow. Todo push na `main` roda todos.
 
 | Workflow | O que exercita |
 | --- | --- |
-| [Quality](../.github/workflows/quality.yml) | Coletor com Node 14.0.0/Python 3.10 e Node 24/Python 3.14: sintaxe, manifests, links, cadastro, estado, lotes e smoke Python; Gitleaks em arquivos e histórico |
-| [Mod integration](../.github/workflows/mod-integration.yml) | Com CLI fixado, sem login nem rede: 2.1.334 roda `claude plugin validate --strict` (manifest com `engines` e checagem de tipos de `hooks/`, `types/` e `tests/`) e `claude plugin test`; 2.1.352, a atual em 17/12/2026, roda o mesmo, porque antes da 2.1.349 o `plugin test` podia perder o fim de um relatório longo e esconder os totais; 2.1.323, a primeira que lê `engines`, roda os dois sem `--strict`, porque os tipos dela não têm a API da 2.1.333; 2.1.301, a versão mais antiga exercitada, também roda sem `--strict`, porque não conhece `engines`. Nos kits anteriores à 2.1.333 os testes do título e do compare-and-set não checam nada: o kit descarta esses campos antes dos hooks |
-| [Java, Angular and Playwright adapters](../.github/workflows/adapters.yml) | JUnit/Surefire real (Java 17 e 21), Angular 9/18 com Karma e Chrome headless e Playwright Test mínimo (1.44) e recente com Chromium headless |
-| [Ruby](../.github/workflows/ruby.yml) / [Rails](../.github/workflows/rails.yml) | RSpec em Ruby 3.1/3.4/4.0 e Rails 7.2/8.0/8.1 com Minitest |
-| [Windows modules](../.github/workflows/windows.yml) | PowerShell 5.1 e 7, coletor Node 14.0.0/24 e app Node 12.22.12 |
-| [Prepare release](../.github/workflows/release.yml) | Manual: confere versão, changelog, SHA e CI; não publica nada |
+| [Quality](../../../.github/workflows/test-progress-quality.yml) | Coletor com Node 14.0.0/Python 3.10 e Node 24/Python 3.14: sintaxe, manifests, links, cadastro, estado, lotes e smoke Python |
+| [Repository](../../../.github/workflows/repository.yml) | Catálogo do marketplace, instalação dos plugins a partir dele e Gitleaks em arquivos e histórico |
+| [Mod integration](../../../.github/workflows/test-progress-mod-integration.yml) | Com CLI fixado, sem login nem rede: 2.1.334 roda `claude plugin validate --strict` (manifest com `engines` e checagem de tipos de `hooks/`, `types/` e `tests/`) e `claude plugin test`; 2.1.352, a atual em 17/12/2026, roda o mesmo, porque antes da 2.1.349 o `plugin test` podia perder o fim de um relatório longo e esconder os totais; 2.1.323, a primeira que lê `engines`, roda os dois sem `--strict`, porque os tipos dela não têm a API da 2.1.333; 2.1.301, a versão mais antiga exercitada, também roda sem `--strict`, porque não conhece `engines`. Nos kits anteriores à 2.1.333 os testes do título e do compare-and-set não checam nada: o kit descarta esses campos antes dos hooks |
+| [Java, Angular and Playwright adapters](../../../.github/workflows/test-progress-adapters.yml) | JUnit/Surefire real (Java 17 e 21), Angular 9/18 com Karma e Chrome headless e Playwright Test mínimo (1.44) e recente com Chromium headless |
+| [Ruby](../../../.github/workflows/test-progress-ruby.yml) / [Rails](../../../.github/workflows/test-progress-rails.yml) | RSpec em Ruby 3.1/3.4/4.0 e Rails 7.2/8.0/8.1 com Minitest |
+| [Windows modules](../../../.github/workflows/test-progress-windows.yml) | PowerShell 5.1 e 7, coletor Node 14.0.0/24 e app Node 12.22.12 |
+| [Prepare release](../../../.github/workflows/test-progress-release.yml) | Manual: confere versão, changelog, SHA e CI; não publica nada |
 
 O [check.py](../scripts/check.py) cria projetos temporários com espaços no
 caminho e exercita CLI, worker e adapters Python: sucesso, falha intencional,
@@ -39,13 +43,14 @@ GitHub Free. [Permissões pessoais](https://docs.github.com/en/repositories/mana
 
 Dois rulesets separados se aplicam a `refs/heads/main`:
 
-- [main-maintainer-merge](https://github.com/fabiopbarbieri/claude-test-progress/rules/24473698):
+- [main-maintainer-merge](https://github.com/fabiopbarbieri/claude-plugins/rules):
   restringe atualizações, com exceção somente para `fabiopbarbieri` em merges
   por PR. A conta foi identificada pelo ID público `49872514`, tipo `User`.
   Push direto não tem exceção. Colaboradores propõem; o mantenedor integra.
-- [main-quality](https://github.com/fabiopbarbieri/claude-test-progress/rules/24473696):
-  exige PR, os três checks do Quality (`Collector (Node 14.0.0, Python 3.10)`,
-  `Collector (Node 24, Python 3.14)` e `Secrets (tree and history)`), branch atualizada com `main`
+- [main-quality](https://github.com/fabiopbarbieri/claude-plugins/rules):
+  exige PR, os dois checks do Quality (`Collector (Node 14.0.0, Python 3.10)` e
+  `Collector (Node 24, Python 3.14)`), os dois do Repository (`Marketplace` e
+  `Secrets (tree and history)`), branch atualizada com `main`
   e conversas resolvidas; bloqueia force push e exclusão. Desde 05/10/2026,
   `fabiopbarbieri` pode dispensar essas exigências somente ao mesclar uma PR
   (`bypass_mode: pull_request`); push direto continua bloqueado.
@@ -72,15 +77,15 @@ na regra de autorização; conceder acesso de escrita sozinho não libera merge.
 [aprovação de PR](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews).
 
 Os checks foram vinculados aos nomes registrados e à origem GitHub Actions
-(`integration_id: 15368`). Somente os checks do Quality são exigidos; os demais
-workflows rodam em toda PR, mas não bloqueiam o merge. Reavaliar os checks
+(`integration_id: 15368`). Somente os checks do Quality e do Repository são
+exigidos; os demais workflows não bloqueiam o merge. Reavaliar os checks
 exigidos ao integrar novas suítes. Evitar filtros que deixem um workflow
 obrigatório pendente.
 [Checks obrigatórios](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
 
 Os payloads de criação estão em
-[main-quality.json](../.github/rulesets/main-quality.json) e
-[main-maintainer-merge.json](../.github/rulesets/main-maintainer-merge.json).
+[main-quality.json](../../../.github/rulesets/main-quality.json) e
+[main-maintainer-merge.json](../../../.github/rulesets/main-maintainer-merge.json).
 Editar esses arquivos não muda o GitHub automaticamente. A ativação foi conferida
 pela leitura dos rulesets e de `/rules/branches/main`; `/branches/main` retorna
 `protected: true`.

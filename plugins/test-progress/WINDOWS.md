@@ -9,7 +9,7 @@ e Mods permitido no ambiente. O coletor usa Node **14.0.0+** já instalado.
 Angular 9 e suas dependências permanecem como estão.
 
 **Estado de aceite:** implementação e gate nativo estão presentes, e a matriz
-[Windows modules](.github/workflows/windows.yml) roda na CI hospedada. Há um
+[Windows modules](../../.github/workflows/test-progress-windows.yml) roda na CI hospedada. Há um
 aceite registrado no Windows 11 nativo, numa VM (detalhes em
 [Aceite em Windows 11](#aceite-em-windows-11)), no terminal e no Claude Desktop.
 Faltam aceite numa máquina física e com um app Angular 9 real.
@@ -21,18 +21,18 @@ ativa módulos. Consulte [cadastro e templates](docs/USAGE.md#configurar-seu-pro
 ## Abrir a partir de qualquer PowerShell
 
 Instale pelo marketplace conforme o [README](README.md), ou mantenha um clone
-completo em `C:\Tools\claude-test-progress` para usar os exemplos abaixo. Para
+completo em `C:\Tools\claude-plugins\plugins\test-progress` para usar os exemplos abaixo. Para
 criar esse clone (Git e acesso SSH GitHub já configurados):
 
 ```powershell
-git clone git@github.com:fabiopbarbieri/claude-test-progress.git 'C:\Tools\claude-test-progress'
-claude plugin validate 'C:\Tools\claude-test-progress' --strict
+git clone git@github.com:fabiopbarbieri/claude-plugins.git 'C:\Tools\claude-plugins'
+claude plugin validate 'C:\Tools\claude-plugins\plugins\test-progress' --strict
 ```
 
 No PowerShell 5.1 ou 7, entre no diretório do app/worktree e execute:
 
 ```powershell
-& 'C:\Tools\claude-test-progress\launch.ps1'
+& 'C:\Tools\claude-plugins\plugins\test-progress\launch.ps1'
 ```
 
 Não há requisito de Bash, WSL, npm install ou execução como administrador.
@@ -43,7 +43,7 @@ carrega `--plugin-dir`; não atualiza o Claude instalado.
 Também é possível carregar diretamente:
 
 ```powershell
-claude --plugin-dir 'C:\Tools\claude-test-progress'
+claude --plugin-dir 'C:\Tools\claude-plugins\plugins\test-progress'
 ```
 
 No Claude:
@@ -69,7 +69,7 @@ em um terminal PowerShell 7. Para usar explicitamente o engine 7 nos helpers:
 
 ```powershell
 $env:TEST_PROGRESS_POWERSHELL = (Get-Command pwsh.exe -CommandType Application).Source
-& 'C:\Tools\claude-test-progress\launch.ps1'
+& 'C:\Tools\claude-plugins\plugins\test-progress\launch.ps1'
 ```
 
 Essa variável fica no processo atual e seus filhos; não é gravada globalmente.
@@ -184,8 +184,8 @@ raízes locais podem existir; inventário não afirma qual shim está ativo.
 Para inspecionar sem iniciar um job:
 
 ```powershell
-& 'C:\Tools\claude-test-progress\runtime\resolve-node.ps1' -Mode collector -Cwd $PWD.Path
-& 'C:\Tools\claude-test-progress\runtime\resolve-node.ps1' -Mode project -Cwd $PWD.Path
+& 'C:\Tools\claude-plugins\plugins\test-progress\runtime\resolve-node.ps1' -Mode collector -Cwd $PWD.Path
+& 'C:\Tools\claude-plugins\plugins\test-progress\runtime\resolve-node.ps1' -Mode project -Cwd $PWD.Path
 ```
 
 JSON mostra caminho, versão, origem e `.nvmrc`. `TEST_PROGRESS_NODE` continua
@@ -216,7 +216,7 @@ O módulo Maven com `runtime: "inherit"` aceita `.\mvnw.cmd`; Maven instalado ta
 O listener JUnit 5 opcional pode ser compilado pelo Maven no Windows:
 
 ```powershell
-mvn.cmd -f 'C:\Tools\claude-test-progress\adapters\junit\pom.xml' -DskipTests package
+mvn.cmd -f 'C:\Tools\claude-plugins\plugins\test-progress\adapters\junit\pom.xml' -DskipTests package
 ```
 
 Esse é um comando de build para o ambiente Windows; a execução nativa ainda
@@ -231,9 +231,9 @@ Ações disponíveis: `start`, `list`, `status`, `logs` e `cancel`, selecionando
 ou `all`. Exemplo, depois de cadastrar `web`:
 
 ```powershell
-& 'C:\Tools\claude-test-progress\scripts\run-collector.ps1' `
+& 'C:\Tools\claude-plugins\plugins\test-progress\scripts\run-collector.ps1' `
   -Action start -Cwd $PWD.Path -Owner 'owner-conhecido' -Module web
-& 'C:\Tools\claude-test-progress\scripts\run-collector.ps1' `
+& 'C:\Tools\claude-plugins\plugins\test-progress\scripts\run-collector.ps1' `
   -Action status -Cwd $PWD.Path -Owner 'owner-conhecido' -Module all
 ```
 
@@ -245,7 +245,7 @@ ficam com o bootstrap PowerShell. Na VM de teste, uma chamada leva ~260 ms,
 contra ~550–650 ms pelo PowerShell aberto a partir do Git Bash.
 
 ```bash
-bash "C:\Tools\claude-test-progress\scripts\run-collector.sh" status --cwd "$PWD" --owner 'owner-conhecido' --module all
+bash "C:\Tools\claude-plugins\plugins\test-progress\scripts\run-collector.sh" status --cwd "$PWD" --owner 'owner-conhecido' --module all
 ```
 
 `-Config`/`--config` é override somente da CLI/bootstrap, relativo ao workspace.
@@ -306,8 +306,8 @@ instalação.
 No PowerShell, para o escopo `user`:
 
 ```powershell
-claude plugin marketplace update test-progress-marketplace
-claude plugin update test-progress@test-progress-marketplace --scope user
+claude plugin marketplace update fabio-claude-plugins
+claude plugin update test-progress@fabio-claude-plugins --scope user
 ```
 
 Aplique `/reload-plugins` no Claude ou reabra a sessão. Consulte novamente
@@ -315,7 +315,7 @@ Aplique `/reload-plugins` no Claude ou reabra a sessão. Consulte novamente
 app, inclusive o reporter Karma. Para remover, após encerrar todos os jobs:
 
 ```powershell
-claude plugin uninstall test-progress@test-progress-marketplace --scope user
+claude plugin uninstall test-progress@fabio-claude-plugins --scope user
 ```
 
 Use o escopo instalado, caso seja `project` ou `local`. Uninstall, reload e fechar
@@ -332,11 +332,11 @@ sejam Windows. Execute separadamente no PowerShell 5.1 e no 7, com caminhos
 para Node do coletor e Node do aplicativo já instalados:
 
 ```powershell
-& 'C:\Tools\claude-test-progress\scripts\check-windows.ps1' `
+& 'C:\Tools\claude-plugins\plugins\test-progress\scripts\check-windows.ps1' `
   -NodePath 'C:\Tools\node14\node.exe' -ProjectNode 'C:\Tools\node12\node.exe'
 ```
 
-A [matriz declarada](.github/workflows/windows.yml) combina PowerShell 5.1/7,
+A [matriz declarada](../../.github/workflows/test-progress-windows.yml) combina PowerShell 5.1/7,
 Node 14.0.0/24 do coletor e Node 12.22.12 do app. Ela pretende exercitar wrapper,
 argv literal/caminhos com espaços, seleção/all, DACL privada, Job Object,
 encerramento de pai/filho/neto, perda autenticada do broker, compensação,

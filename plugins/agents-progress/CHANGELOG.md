@@ -2,6 +2,12 @@
 
 All notable changes to agents-progress. The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html); see *Versioning* in the README.
 
+## [Unreleased]
+
+### Changed
+
+- The mod moved to the [claude-plugins](https://github.com/fabiopbarbieri/claude-plugins) repository and its marketplace is now `fabio-claude-plugins`, so it installs as `agents-progress@fabio-claude-plugins`. The old repository is archived: an install from it gets no new versions until it is moved (see *Moving from the old repository* in the README).
+
 ## [2.0.0] - 2026-12-09
 
 ### Added

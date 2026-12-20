@@ -25,11 +25,11 @@ Com acesso SSH ao GitHub configurado, rode no Claude Code **um comando por vez**
 (colados juntos, as linhas seguintes viram argumentos do primeiro):
 
 ```text
-/plugin marketplace add git@github.com:fabiopbarbieri/claude-test-progress.git
+/plugin marketplace add git@github.com:fabiopbarbieri/claude-plugins.git
 ```
 
 ```text
-/plugin install test-progress@test-progress-marketplace
+/plugin install test-progress@fabio-claude-plugins
 ```
 
 ```text
@@ -121,18 +121,35 @@ enquanto o painel espera largura.
 desinstalar não para processos em segundo plano.
 
 ```bash
-claude plugin marketplace update test-progress-marketplace
-claude plugin update test-progress@test-progress-marketplace --scope user
+claude plugin marketplace update fabio-claude-plugins
+claude plugin update test-progress@fabio-claude-plugins --scope user
 ```
 
 Para remover:
 
 ```bash
-claude plugin uninstall test-progress@test-progress-marketplace --scope user
+claude plugin uninstall test-progress@fabio-claude-plugins --scope user
 ```
 
 Depois de atualizar, confira `/test-progress paths` e ajuste os caminhos dos
 adapters. [Procedimento completo](docs/USAGE.md#atualizar-com-jobs-encerrados).
+
+### Migrar do repositório antigo
+
+Até dezembro de 2026 o plugin vinha de `claude-test-progress`, pelo marketplace
+`test-progress-marketplace`. Esse repositório está arquivado e não recebe versões
+novas. Encerre os jobs e troque a instalação:
+
+```bash
+claude plugin uninstall test-progress@test-progress-marketplace --scope user
+claude plugin marketplace remove test-progress-marketplace
+claude plugin marketplace add git@github.com:fabiopbarbieri/claude-plugins.git
+claude plugin install test-progress@fabio-claude-plugins
+```
+
+O cadastro em `.claude/test-progress.json` continua valendo. O caminho dos adapters
+muda: confira `/test-progress paths`. O histórico das execuções recomeça, porque o
+Claude Code guarda os dados do plugin por marketplace.
 
 ## Compatibilidade
 

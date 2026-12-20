@@ -10,7 +10,7 @@
         "--no-install",
         "playwright",
         "test",
-        "--reporter=list,/caminho/absoluto/claude-test-progress/adapters/playwright/reporter.cjs"
+        "--reporter=list,/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/playwright/reporter.cjs"
       ],
       "cwd": ".",
       "adapter": "events",

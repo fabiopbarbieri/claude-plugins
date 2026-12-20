@@ -1,4 +1,4 @@
-# Contribuir
+# Contribuir com o Test Progress
 
 Correções, documentação, testes e sugestões são bem-vindos. Uma issue prévia é
 opcional; para mudanças amplas, discutir o problema antes ajuda a delimitar o
@@ -6,8 +6,8 @@ escopo. Use português nos relatos e descreva uma mudança por PR.
 
 ## Relatar um problema ou sugerir uma melhoria
 
-Consulte as [issues existentes](https://github.com/fabiopbarbieri/claude-test-progress/issues)
-e escolha um dos [formulários](https://github.com/fabiopbarbieri/claude-test-progress/issues/new/choose).
+Consulte as [issues existentes](https://github.com/fabiopbarbieri/claude-plugins/issues)
+e escolha um dos [formulários](https://github.com/fabiopbarbieri/claude-plugins/issues/new/choose).
 Para bugs, informe versões do plugin/mod `test-progress`, Claude Code, sistema,
 shell e runner usado, uma reprodução mínima e o resultado esperado e observado.
 Se não souber uma versão, diga isso. Para sugestões, explique o problema, o caso
@@ -20,7 +20,7 @@ configuração real. Não execute diagnósticos de uma suíte que você não usa
 para preencher o relato.
 
 Vulnerabilidades devem ir pelo
-[canal privado de segurança](https://github.com/fabiopbarbieri/claude-test-progress/security/advisories/new),
+[canal privado de segurança](https://github.com/fabiopbarbieri/claude-plugins/security/advisories/new),
 nunca por uma issue pública. Consulte a [política de segurança](SECURITY.md).
 
 ## Preparar um fork e uma branch
@@ -29,12 +29,16 @@ Crie um fork pelo GitHub. Com uma chave SSH configurada, substitua `SEU_USUARIO`
 pelo dono do fork e execute:
 
 ```bash
-git clone git@github.com:SEU_USUARIO/claude-test-progress.git
-cd claude-test-progress
-git remote add upstream git@github.com:fabiopbarbieri/claude-test-progress.git
+git clone git@github.com:SEU_USUARIO/claude-plugins.git
+cd claude-plugins
+git remote add upstream git@github.com:fabiopbarbieri/claude-plugins.git
 git fetch upstream
 git switch -c docs/minha-alteracao upstream/main
+cd plugins/test-progress
 ```
+
+O repositório também guarda outros plugins. Os comandos deste guia rodam na pasta
+deste, `plugins/test-progress`.
 
 `origin` deve apontar para seu fork; `upstream`, para o repositório público.
 Confira com `git remote -v`. Escolha um nome de branch que descreva o escopo.
@@ -70,15 +74,15 @@ Não acrescente frameworks como dependências globais do plugin.
 | Alteração | Verificação adicional | Preparação e alcance |
 | --- | --- | --- |
 | Python/pytest | `python3 scripts/check.py --smoke --pytest` | Instale pytest no Python do check; exemplo isolado abaixo. |
-| Ruby/RSpec | `python3 scripts/check-ruby.py` | Ruby 3.1+, RSpec Core 3.13.x e rspec-retry 0.6.2; use gems isoladas e as versões do [workflow Ruby](.github/workflows/ruby.yml). Veja o [adaptador](adapters/ruby/README.md). |
-| Rails/Minitest | `python3 scripts/check-rails.py` | Prepare Ruby, Bundler e gems da combinação do [workflow Rails](.github/workflows/rails.yml) em ambiente isolado. Inclui Rails, Minitest, mutex_m, Capybara e selenium-webdriver; o teste system usa `rack_test`, sem aceite de Selenium/browser. Veja o [adaptador](adapters/rails/README.md). |
+| Ruby/RSpec | `python3 scripts/check-ruby.py` | Ruby 3.1+, RSpec Core 3.13.x e rspec-retry 0.6.2; use gems isoladas e as versões do [workflow Ruby](../../.github/workflows/test-progress-ruby.yml). Veja o [adaptador](adapters/ruby/README.md). |
+| Rails/Minitest | `python3 scripts/check-rails.py` | Prepare Ruby, Bundler e gems da combinação do [workflow Rails](../../.github/workflows/test-progress-rails.yml) em ambiente isolado. Inclui Rails, Minitest, mutex_m, Capybara e selenium-webdriver; o teste system usa `rack_test`, sem aceite de Selenium/browser. Veja o [adaptador](adapters/rails/README.md). |
 | Java/JUnit | `(cd adapters/junit && bash build.sh)` | JDK 17+ e curl; o build baixa dependências para `build/`. Compilação não comprova execução em Surefire. Veja o [listener](adapters/junit/README.md) e acrescente uma fixture pública para o comportamento alterado. |
 | Karma | `node --check adapters/karma/reporter.cjs` | Só verifica sintaxe. Para comportamento, use uma fixture isolada com Karma e browser compatíveis com a versão em teste, conforme o [reporter](adapters/karma/README.md). |
 | Mod, painel ou manifests/hooks | Comandos Claude abaixo | Use o CLI compatível com Mods; o mínimo Node do coletor não define o runtime do Claude. |
 | Desempenho do coletor no Windows | A/B com `scripts/bench/bench-heavy.ps1` e tabela do `compare.mjs` no PR | Windows nativo com 4+ núcleos e 8 GB; o replay (S5) roda em minutos. Veja o [fluxo de benchmark](scripts/bench/README.md). |
 
 Exemplo opcional para pytest, executado em Bash com Python compatível com a
-versão escolhida no [workflow Quality](.github/workflows/quality.yml):
+versão escolhida no [workflow Quality](../../.github/workflows/test-progress-quality.yml):
 
 ```bash
 checks_dir=$(mktemp -d)
@@ -140,11 +144,11 @@ git diff --cached
 git log --oneline upstream/main..HEAD
 git diff --stat upstream/main...HEAD
 git diff upstream/main...HEAD
-bash scripts/scan-secrets.sh
+bash ../../scripts/scan-secrets.sh
 ```
 
 Instale Gitleaks separadamente ou indique seu executável por `GITLEAKS_BIN`.
-O [workflow Quality](.github/workflows/quality.yml) mostra a instalação com
+O [workflow Repository](../../.github/workflows/repository.yml) mostra a instalação com
 checksum verificado. O scanner usa saída redigida; não publique relatórios de
 achados. Ele detecta padrões conhecidos e não garante ausência de segredos.
 `.gitignore` não remove conteúdo já commitado.
@@ -160,7 +164,7 @@ Envie somente a branch de escopo para seu fork:
 git push -u origin docs/minha-alteracao
 ```
 
-Abra um PR para `fabiopbarbieri/claude-test-progress:main`. O template pede o
+Abra um PR para `fabiopbarbieri/claude-plugins:main`. O template pede o
 problema, o comportamento final, os comandos realmente executados com versões
 e resultados, e os limites pendentes. Relacione uma issue apenas se existir.
 Use draft quando faltar evidência necessária para a mudança e registre o que
@@ -171,7 +175,7 @@ ajudam a identificar o escopo.
 
 Checks locais, CI e aceite visual são evidências diferentes. Confira os checks
 do SHA mais recente do PR; uma execução local não comprova CI. Os workflows em
-[`.github/workflows`](.github/workflows) mostram as suítes remotas. O colaborador
+[`.github/workflows`](../../.github/workflows) com o prefixo `test-progress-` mostram as suítes remotas. O colaborador
 não precisa instalar todas essas linguagens localmente para contribuir.
 
 Mudanças de interface precisam de observação em sessão real: aparência, teclado
@@ -186,7 +190,7 @@ exigir autoaprovação. Revisão de código e autorização para integrar são c
 distintas: zero aprovações obrigatórias não autoriza merge por colaboradores.
 Não há exigência de aprovação de CODEOWNERS. Veja
 [governança de CI](docs/CI-GOVERNANCE.md) e as
-[regras ativas](https://github.com/fabiopbarbieri/claude-test-progress/rules).
+[regras ativas](https://github.com/fabiopbarbieri/claude-plugins/rules).
 
 Contribuições são distribuídas sob a [licença MIT](LICENSE), sem CLA adicional.
 Inclua apenas conteúdo que você tem direito de contribuir; preserve atribuições

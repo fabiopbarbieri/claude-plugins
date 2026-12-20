@@ -1,6 +1,6 @@
 # Dependency maintenance
 
-`claude-test-progress` ships the `test-progress` plugin without installing test
+`plugins/test-progress` ships the `test-progress` plugin without installing test
 frameworks into the user's application. The collector still supports Node
 **14.0.0 and newer**. Files under `tests/dependencies/` are CI fixture inputs,
 not plugin runtime dependencies. The workspace configuration and the optional
@@ -22,7 +22,7 @@ hosted run. How to reproduce each gate is in [VALIDATION](VALIDATION.md).
 
 ## Configured update coverage
 
-[Dependabot configuration](../.github/dependabot.yml) checks on Mondays at
+[Dependabot configuration](../../../.github/dependabot.yml) checks on Mondays at
 09:00 America/Sao_Paulo. Each of its thirteen update entries allows three open
 version-update PRs. CI jobs with different compatibility limits have their own
 entry. Minor and patch version updates are grouped within each entry; major
@@ -100,7 +100,7 @@ acceptance is separate and remains pending.
    commit against the upstream repository's release tag, and keep its version
    comment on the same line. Dependabot can update both the SHA and comment.
 3. For Ruby changes, update the relevant Gemfile and lock together using Bundler
-   2.6.9 and a Ruby from the affected job. For example, from the repository root:
+   2.6.9 and a Ruby from the affected job. For example, from `plugins/test-progress`:
 
    ```sh
    BUNDLE_GEMFILE=tests/dependencies/rails81/Gemfile bundle lock --update rails
@@ -129,7 +129,7 @@ A successful ordinary PR is not evidence of an actual Dependabot/fork run.
 
 ## Java, Angular and Playwright integration gates
 
-[Java, Angular and Playwright adapters](../.github/workflows/adapters.yml) adds selected-suite
+[Java, Angular and Playwright adapters](../../../.github/workflows/test-progress-adapters.yml) adds selected-suite
 jobs without adding globally installed frameworks or new required branch checks:
 
 | Integration | App runtime | Collector runtime |
@@ -189,7 +189,7 @@ watch/re-run cycles, multiple browsers or native Windows support.
 
 ## Native Windows gate
 
-[Windows modules](../.github/workflows/windows.yml) is configured for Windows
+[Windows modules](../../../.github/workflows/test-progress-windows.yml) is configured for Windows
 PowerShell 5.1 with collector Node 14.0.0 and PowerShell 7 with collector Node
 14.0.0 and 24, all with app Node 12.22.12. It invokes [check-windows.ps1](../scripts/check-windows.ps1) and
 [tests/windows/native.mjs](../tests/windows/native.mjs) on hosted Windows

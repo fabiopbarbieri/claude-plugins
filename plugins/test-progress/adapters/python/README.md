@@ -30,7 +30,7 @@ pertencem ao seu app:
       "runtime": "inherit",
       "command": [
         ".venv/bin/python",
-        "/caminho/absoluto/claude-test-progress/adapters/python/run.py",
+        "/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/python/run.py",
         "pytest",
         "-q",
         "tests"

@@ -34,7 +34,7 @@ do app, contendo `bin/rails` e `config/boot.rb`:
         "bundle",
         "exec",
         "ruby",
-        "/absolute/path/to/claude-test-progress/adapters/rails/run.rb",
+        "/absolute/path/to/claude-plugins/plugins/test-progress/adapters/rails/run.rb",
         "test"
       ],
       "cwd": ".",

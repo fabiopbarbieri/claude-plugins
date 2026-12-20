@@ -40,19 +40,32 @@
 At the prompt of a Claude Code session in a terminal:
 
 ```
-/plugin install agents-progress --marketplace fabiopbarbieri/agents-progress
+/plugin install agents-progress --marketplace fabiopbarbieri/claude-plugins
 ```
 
 Answer `y` to add the marketplace, then pick a scope. Or from a shell:
 
 ```bash
-claude plugin marketplace add fabiopbarbieri/agents-progress
-claude plugin install agents-progress@agents-progress
+claude plugin marketplace add fabiopbarbieri/claude-plugins
+claude plugin install agents-progress@fabio-claude-plugins
 ```
 
 - **Claude Code 2.1.337 or later.** Declared in `engines["claude-code"]` in `.claude-plugin/plugin.json`; see [Claude Code versions](#claude-code-versions).
 - **Desktop app.** It has no `/plugin` command: install from a terminal, and the mod loads in the app's local sessions too.
 - **Settings are optional.** The install may say they are not set; their defaults apply until you change them in `/config`.
+
+### Moving from the old repository
+
+Until December 2026 the mod came from `fabiopbarbieri/agents-progress`. That repository is archived and gets no new versions. To move an install:
+
+```bash
+claude plugin uninstall agents-progress@agents-progress
+claude plugin marketplace remove agents-progress
+claude plugin marketplace add fabiopbarbieri/claude-plugins
+claude plugin install agents-progress@fabio-claude-plugins
+```
+
+Settings changed in `/config` belong to the old install: set them again.
 
 ## How it works
 
@@ -176,20 +189,22 @@ To work on it, add your clone as the marketplace instead (`claude plugin marketp
 
 ### Checks
 
+From `plugins/agents-progress`:
+
 ```bash
 claude plugin validate . --strict
 claude plugin test .
 npx -p typescript@5 tsc -p .
 python3 -I scripts/check-consistency.py
-GITLEAKS_BIN=<path> bash scripts/scan-secrets.sh
+GITLEAKS_BIN=<path> bash ../../scripts/scan-secrets.sh
 ```
 
-The [CI workflow](.github/workflows/ci.yml) runs them on every pull request and every push to `main`, the type check through `validate --strict`. It does not block a merge.
+The [agents-progress workflow](../../.github/workflows/agents-progress.yml) runs them on every push to `main` and on every pull request that touches the plugin, the type check through `validate --strict`. It does not block a merge; the [repository's checks](../../.github/workflows/repository.yml), secrets scan included, do.
 
 - `claude plugin test` runs `tests/*.test.ts` against the engine's own host, on the terminal and desktop surfaces; `tests/kit.ts` stands for the engine beneath the mod. It checks the hooks and the trees they return, not how a surface paints them.
 - `validate --strict` type-checks `hooks/` and `tests/` against the engine's own API types and fails on any warning or type error. `tests/kit.ts` builds full render requests (`BAND`, `PANE`) so the tests pass that check.
 - The CI runs `validate --strict` and `plugin test` on both Claude Code 2.1.340 and the declared floor 2.1.337.
-- `scripts/check-consistency.py` checks that `plugin.json`'s version is the newest dated section of the changelog, that both READMEs list the same versions from the `engines` floor, and that every version `hooks/register.tsx` gates on has a row. `scripts/scan-secrets.sh` runs Gitleaks over the tree and the history.
+- `scripts/check-consistency.py` checks that `plugin.json`'s version is the newest dated section of the changelog, that both READMEs list the same versions from the `engines` floor, and that every version `hooks/register.tsx` gates on has a row. `scripts/scan-secrets.sh`, at the repository's root, runs Gitleaks over the tree and the history.
 - `scripts/readme-images/build.sh` redraws the pictures in `assets/` from the mod's own output for a sample flow (it needs Python 3, headless Chrome and ImageMagick).
 - `tsc` reads the API types the engine lays in `.claude-plugin/types/` (ignored by Git) when an interactive session loads the mod from its folder, as `claude --plugin-dir .` does; a `claude -p` run does not lay them. It covers `hooks/` and `types/` only.
 
@@ -201,7 +216,7 @@ The [CI workflow](.github/workflows/ci.yml) runs them on every pull request and 
 - **Minor**: a feature that keeps all of that working.
 - **Patch**: a fix, a performance gain or a docs change.
 
-To release: move `version`, add its section to [`CHANGELOG.md`](CHANGELOG.md), commit, then `claude plugin tag . --push` (tag `agents-progress--v<version>`) and a GitHub release from that section.
+To release: move `version`, add its section to [`CHANGELOG.md`](CHANGELOG.md), merge it to `main` through a pull request, then run `claude plugin tag . --push` from this folder (tag `agents-progress--v<version>`) and a GitHub release from that section.
 
 ## Credits
 

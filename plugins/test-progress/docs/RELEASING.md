@@ -2,8 +2,8 @@
 
 Roteiro para preparar e publicar uma versão `X.Y.Z` (exemplos com `0.3.0`). A
 publicação depende de revisão humana e de validação funcional no commit final.
-O workflow [Release PR](../.github/workflows/release-pr.yml) propõe versão e
-changelog a partir dos commits; o [Prepare release](../.github/workflows/release.yml)
+O workflow [Release PR](../../../.github/workflows/test-progress-release-pr.yml) propõe versão e
+changelog a partir dos commits; o [Prepare release](../../../.github/workflows/test-progress-release.yml)
 só verifica. Nenhum dos dois cria tags, releases, assets nem instala o plugin de
 usuários.
 
@@ -19,11 +19,16 @@ Conventional Commits com gitmoji opcional (`✨ feat(panel): ...`):
 | `fix` ou `perf` | patch |
 | só `docs`, `chore`, `test`, `ci`, `refactor`... | nenhuma |
 
+Só contam os commits que tocam `plugins/test-progress`; os de outros plugins do
+repositório ficam de fora. Antes da mudança para este repositório, conta todo o
+histórico do `claude-test-progress`. Os comandos deste guia rodam em
+`plugins/test-progress`.
+
 A cada push na `main`, [scripts/release.py](../scripts/release.py) `prepare`
 atualiza `plugin.json`, `package.json`, as menções de versão no README e na
 matriz de compatibilidade e acrescenta a seção da versão no changelog. O workflow
-faz force-push disso na branch `release/next` e abre ou atualiza o PR
-`🔖 chore(release): X.Y.Z`, com as notas no corpo. O changelog é inteiramente
+faz force-push disso na branch `release/test-progress` e abre ou atualiza o PR
+`🔖 chore(release): test-progress X.Y.Z`, com as notas no corpo. O changelog é inteiramente
 gerado: `feat`, `fix`, `perf`, `docs` e mudanças incompatíveis, com links
 absolutos para os commits. Para corrigir uma entrada, corrija o fluxo de commits
 seguinte; não edite o changelog à mão. Um commit com a linha
@@ -56,9 +61,11 @@ abaixo; os gates de integração valem para ele.
   quebras vão no corpo do commit (`BREAKING CHANGE:`). Nunca reutilize uma
   versão já distribuída. As notas viram o corpo da GitHub Release e o
   verificador recusa links relativos.
-- O catálogo mantém `test-progress-marketplace`, plugin `test-progress` e
-  `source: "./"`, sem campo `version`. O repositório chama-se
-  `claude-test-progress`; nenhuma dessas identidades é intercambiável.
+- O [catálogo](../../../.claude-plugin/marketplace.json), na raiz do repositório,
+  mantém o marketplace `fabio-claude-plugins`, plugin `test-progress` e
+  `source: "./plugins/test-progress"`, sem campo `version`. O repositório chama-se
+  `claude-plugins`, nome que o Claude Code recusa para marketplace; nenhuma dessas
+  identidades é intercambiável.
 - A tag segue o nome do plugin: **`test-progress--vX.Y.Z`**. A convenção
   permite resolução de dependências por intervalo de versão no repositório do
   marketplace. Não é `claude-test-progress--vX.Y.Z`.
@@ -112,7 +119,7 @@ python3 -B -m unittest discover -s tests/release -p 'test_*.py' -v
 python3 scripts/check-release.py --expected-version 0.3.0
 python3 scripts/check.py --smoke
 python3 scripts/check-long-running.py
-bash scripts/scan-secrets.sh
+bash ../../scripts/scan-secrets.sh
 ```
 
 O smoke seleciona unittest e exige Python; não torna Python dependência do
@@ -136,10 +143,10 @@ completo e versão. O workflow precisa existir na branch padrão para despacho.
 
 O workflow exige que o SHA pertença ao histórico da `main` no instante do
 despacho, confere versão/tag e o run mais recente de cada workflow
-`quality.yml`, `ruby.yml`, `rails.yml`, `adapters.yml`, `mod-integration.yml` e
-`windows.yml` no mesmo SHA, evento `push`, branch `main`.
+`repository.yml` e `test-progress-*.yml` de integração (quality, ruby, rails,
+adapters, mod-integration e windows) no mesmo SHA, evento `push`, branch `main`.
 Falha, ausência, cancelamento ou execução pendente bloqueiam a preparação.
-Quality inclui scanner de árvore/histórico; Ruby e Rails cobrem suas suites;
+Repository inclui scanner de árvore/histórico; Ruby e Rails cobrem suas suites;
 Adapters executa JUnit/Surefire e Angular 9/18 com Karma/browser; Mod integration
 roda os testes nativos do Mod no Claude CLI fixado; Windows executa os cenários
 nativos em PowerShell 5.1/7. A matriz adicional repete release/core em Node
@@ -150,7 +157,7 @@ CI, `actions: read`.
 Actions são fixadas por SHA; o checkout não persiste credenciais. Inputs entram
 por variáveis de ambiente, não como código shell. Não existe gatilho de
 publicação em push/PR/tag. O único job com escrita é o do Release PR, limitado à
-branch `release/next` e ao seu PR.
+branch `release/test-progress` e ao seu PR.
 [Segurança de Actions](https://docs.github.com/en/actions/reference/security/secure-use).
 
 O resumo verde significa **preparação técnica**, não aprovação de release.
@@ -168,7 +175,7 @@ desse SHA, com `origin` por SSH, obtenha as refs atuais e verifique novamente:
 git fetch origin main --tags
 python3 scripts/check-release.py --expected-version 0.3.0 \
   --expected-sha "$RELEASE_SHA" --main-ref origin/main --require-clean \
-  --github-ci fabiopbarbieri/claude-test-progress
+  --github-ci fabiopbarbieri/claude-plugins
 claude plugin tag --dry-run
 ```
 
@@ -186,7 +193,7 @@ python3 scripts/check-release.py --notes > "$RELEASE_NOTES_FILE"
 git tag -a test-progress--v0.3.0 "$RELEASE_SHA" -m 'Test Progress 0.3.0'
 git push origin refs/tags/test-progress--v0.3.0
 gh release create test-progress--v0.3.0 \
-  --repo fabiopbarbieri/claude-test-progress --verify-tag \
+  --repo fabiopbarbieri/claude-plugins --verify-tag \
   --title 'Test Progress 0.3.0' --notes-file "$RELEASE_NOTES_FILE"
 ```
 
@@ -200,8 +207,8 @@ em configuração isolada, preservando a instalação pessoal.
 Para usuários do marketplace Git existente, a atualização manual é:
 
 ```bash
-claude plugin marketplace update test-progress-marketplace
-claude plugin update test-progress@test-progress-marketplace
+claude plugin marketplace update fabio-claude-plugins
+claude plugin update test-progress@fabio-claude-plugins
 claude plugin list
 ```
 

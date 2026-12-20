@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in `plugins/agents-progress`. Commands run from this folder; what the whole repository shares is in the [root CLAUDE.md](../../../CLAUDE.md).
 
 agents-progress is a Claude Code mod: a progress band above the prompt and an agents pane (`/agents-info`). The README is the source of truth for user-facing behaviour, settings, install and SemVer rules. Keep it in step with every behaviour change, and `README.pt-BR.md` in step with it: same sections, same facts. The pictures in `assets/` show the pane and the band for a sample flow: when either changes look, redraw them with `scripts/readme-images/build.sh`.
 
@@ -17,7 +17,7 @@ npx -p typescript@5 tsc -p .      # hooks/ and types/ only
 
 - `claude plugin test` takes only a folder: there is no per-test or per-file filter, so the whole suite runs.
 - `tsc` (not `validate`) extends `.claude-plugin/types/tsconfig.json`, which Git ignores. The engine writes it only when an interactive session loads the mod from this folder (`claude --plugin-dir .`). A `claude -p` run does not write it, so `tsc` fails until the folder has been loaded once.
-- To try a change live, add the clone as the marketplace, edit, then `/reload-plugins`.
+- To try a change live, add the repository's clone as the marketplace, edit, then `/reload-plugins`.
 
 ## Architecture
 
@@ -57,5 +57,5 @@ Fallback cost is an estimate from `PRICES` in `hooks/model.ts` (overridden by en
 
 - Messages use gitmoji plus a conventional type and scope (`✨ feat(pane): …`, `🐛 fix(mod): …`, `⚡ perf(band): …`, `📝 docs(skill): …`). The subject is lowercase and says what changed. The body says why, naming the Claude Code versions involved.
 - A user-facing change adds its entry under `## [Unreleased]` in `CHANGELOG.md`.
-- The release commit (`🔖 release: <version>, <summary>`) moves `version` in `.claude-plugin/plugin.json` and renames `[Unreleased]` to `[<version>] - <date>`. Then run `claude plugin tag . --push` and create a GitHub release from that section.
-- `main` has a ruleset that blocks force-push and deletion. Direct pushes are allowed.
+- The release commit (`🔖 release: <version>, <summary>`) moves `version` in `.claude-plugin/plugin.json` and renames `[Unreleased]` to `[<version>] - <date>`. It reaches `main` through a pull request. Then run `claude plugin tag . --push` from this folder and create a GitHub release from that section.
+- `main` takes changes only through pull requests, with the checks the root CLAUDE.md lists.

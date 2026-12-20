@@ -111,7 +111,7 @@ acoplado é estreito e usa o layout de duas linhas por módulo.
 ## Windows
 
 O gate [check-windows.ps1](../scripts/check-windows.ps1) roda na CI hospedada
-pelo workflow [Windows](../.github/workflows/windows.yml), com PowerShell 5.1/7 e
+pelo workflow [Windows](../../../.github/workflows/test-progress-windows.yml), com PowerShell 5.1/7 e
 Node 14/24, e Node 12 separado para o aplicativo. Numa máquina Windows:
 
 ```powershell

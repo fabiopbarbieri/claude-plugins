@@ -8,7 +8,7 @@
         "bundle",
         "exec",
         "ruby",
-        "/caminho/absoluto/claude-test-progress/adapters/ruby/run.rb",
+        "/caminho/absoluto/claude-plugins/plugins/test-progress/adapters/ruby/run.rb",
         "rspec",
         "spec"
       ],
