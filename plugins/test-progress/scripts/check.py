@@ -69,10 +69,11 @@ def static_checks():
                 if not (file.parent / target.split("#")[0]).exists():
                     raise RuntimeError("Broken local link in {}: {}".format(relative, target))
     plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
-    marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+    marketplace = json.loads((ROOT.parents[1] / ".claude-plugin/marketplace.json").read_text())
     package = json.loads((ROOT / "package.json").read_text())
-    assert marketplace["plugins"][0]["name"] == plugin["name"] == "test-progress"
-    assert marketplace["plugins"][0]["source"] in (".", "./")
+    assert plugin["name"] == "test-progress"
+    assert [entry["source"] for entry in marketplace["plugins"] if entry["name"] == plugin["name"]] == [
+        "./plugins/test-progress"]
     assert plugin["version"] == package["version"]
     assert plugin["license"] == package["license"] == "MIT"
     command(["git", "diff", "--check"])

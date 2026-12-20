@@ -9,11 +9,14 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+# The marketplace catalog sits at the repository root, two folders above the plugin.
+CATALOG = "../../.claude-plugin/marketplace.json"
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
 SHA = re.compile(r"[0-9a-f]{40}\Z")
-WORKFLOWS = ("quality.yml", "ruby.yml", "rails.yml", "adapters.yml", "mod-integration.yml", "windows.yml")
-# Push workflows that automate release preparation rather than gate it.
-NOT_GATES = ("release-pr.yml",)
+WORKFLOWS = ("repository.yml", "test-progress-quality.yml", "test-progress-ruby.yml", "test-progress-rails.yml",
+             "test-progress-adapters.yml", "test-progress-mod-integration.yml", "test-progress-windows.yml")
+# Push workflows that prepare a release rather than gate it, or that belong to another plugin.
+NOT_GATES = ("test-progress-release-pr.yml", "agents-progress.yml")
 
 
 def require(condition, message):
@@ -57,7 +60,7 @@ def release_notes(root, version, dated=False):
 def check_metadata(root, expected_version=None, dated=False):
     plugin = json.loads((root / ".claude-plugin/plugin.json").read_text())
     package = json.loads((root / "package.json").read_text())
-    catalog = json.loads((root / ".claude-plugin/marketplace.json").read_text())
+    catalog = json.loads((root / CATALOG).read_text())
     version = plugin.get("version", "")
     require(isinstance(version, str) and bool(VERSION.fullmatch(version)),
             "Manifest version must be stable SemVer X.Y.Z (no leading zeroes)")
@@ -67,10 +70,11 @@ def check_metadata(root, expected_version=None, dated=False):
     require(package.get("version") == version, "Package version differs from manifest")
     require(plugin.get("license") == package.get("license") == "MIT", "License changed")
     require(package.get("engines", {}).get("node") == ">=14.0.0", "Collector Node minimum changed")
-    require(catalog.get("name") == "test-progress-marketplace", "Marketplace identity changed")
-    entries = catalog.get("plugins", [])
-    require(len(entries) == 1 and entries[0].get("name") == plugin["name"], "Unexpected catalog entries")
-    require(entries[0].get("source") == "./", "Keep the Git marketplace relative source ./")
+    require(catalog.get("name") == "fabio-claude-plugins", "Marketplace identity changed")
+    entries = [entry for entry in catalog.get("plugins", []) if entry.get("name") == plugin["name"]]
+    require(len(entries) == 1, "Expected exactly one catalog entry for " + plugin["name"])
+    require(entries[0].get("source") == "./plugins/test-progress",
+            "Keep the Git marketplace relative source ./plugins/test-progress")
     require("version" not in entries[0], "Version belongs only in plugin.json, not the catalog")
     return version, release_notes(root, version, dated)
 

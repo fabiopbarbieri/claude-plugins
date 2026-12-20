@@ -6,6 +6,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+REPOSITORY = ROOT.parents[1]
+CATALOG = "../../.claude-plugin/marketplace.json"
 SPEC = importlib.util.spec_from_file_location("release_check", ROOT / "scripts/check-release.py")
 release = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(release)
@@ -17,9 +19,10 @@ class MetadataTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="release-metadata-")
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
-        (self.root / ".claude-plugin").mkdir()
-        for file in ("package.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "CHANGELOG.md"):
+        self.root = Path(self.temporary.name) / "plugins/test-progress"
+        (self.root / ".claude-plugin").mkdir(parents=True)
+        (self.root / CATALOG).resolve().parent.mkdir()
+        for file in ("package.json", ".claude-plugin/plugin.json", CATALOG, "CHANGELOG.md"):
             (self.root / file).write_bytes((ROOT / file).read_bytes())
 
     def mutate(self, file, callback):
@@ -40,14 +43,25 @@ class MetadataTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Package version"):
             release.check_metadata(self.root)
 
+    def mutate_entry(self, **changes):
+        self.mutate(CATALOG, lambda data: next(
+            entry for entry in data["plugins"] if entry["name"] == "test-progress").update(changes))
+
     def test_reject_catalog_version_even_when_matching(self):
-        self.mutate(".claude-plugin/marketplace.json", lambda data: data["plugins"][0].update(version="0.3.0"))
+        self.mutate_entry(version="0.3.0")
         with self.assertRaisesRegex(ValueError, "not the catalog"):
             release.check_metadata(self.root)
 
     def test_reject_source_change(self):
-        self.mutate(".claude-plugin/marketplace.json", lambda data: data["plugins"][0].update(source="https://example.invalid/archive.zip"))
+        self.mutate_entry(source="https://example.invalid/archive.zip")
         with self.assertRaisesRegex(ValueError, "relative source"):
+            release.check_metadata(self.root)
+
+    def test_reject_missing_catalog_entry_and_ignore_other_plugins(self):
+        self.mutate(CATALOG, lambda data: data["plugins"].append({"name": "other", "source": "./plugins/other", "version": "1.0.0"}))
+        release.check_metadata(self.root)
+        self.mutate_entry(name="renamed")
+        with self.assertRaisesRegex(ValueError, "exactly one catalog entry"):
             release.check_metadata(self.root)
 
     def test_reject_node_minimum_change(self):
@@ -149,7 +163,7 @@ class CiTests(unittest.TestCase):
         return release.check_workflow_runs({"workflow_runs": records}, "a" * 40, "quality.yml", "example/plugin")
 
     def test_gates_cover_every_push_workflow(self):
-        pushed = {path.name for path in (ROOT / ".github/workflows").glob("*.yml")
+        pushed = {path.name for path in (REPOSITORY / ".github/workflows").glob("*.yml")
                   if "\n  push:" in path.read_text(encoding="utf-8")}
         self.assertEqual(set(release.WORKFLOWS), pushed - set(release.NOT_GATES))
 

@@ -5,6 +5,9 @@
 `prepare` bumps the manifests and prepends that version's changelog section.
 `changelog` rebuilds CHANGELOG.md from every release bump in history.
 Nothing here creates tags or releases; publication stays a human step.
+
+The repository holds other plugins: only commits that touch this folder count, plus the
+history of claude-test-progress, the plugin's own repository until IMPORTED.
 """
 import argparse
 import datetime
@@ -16,7 +19,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ".claude-plugin/plugin.json"
-REPOSITORY = "https://github.com/fabiopbarbieri/claude-test-progress"
+REPOSITORY = "https://github.com/fabiopbarbieri/claude-plugins"
+# Last main commit of claude-test-progress. Up to it the plugin sat at the repository root.
+IMPORTED = "18235d12f058207a1eecef81f90674d9287cb0e2"
 # 0.1.0 and 0.2.0 were never published; their history belongs to 0.3.0.
 FIRST_RELEASE = (0, 3, 0)
 # Optional leading gitmoji, then `type(scope)!: description`.
@@ -62,9 +67,17 @@ def parse_commit(sha, subject, body):
     return {"sha": sha, "type": kind, "scope": scope, "description": description, "breaking": breaking}
 
 
-def commits(revisions):
+def records(*revisions):
     log = git("log", "--no-merges", "--reverse", "--format=%H%x1f%s%x1f%b%x1e", *revisions)
-    return released([record.strip("\n").split("\x1f") for record in log.split("\x1e") if record.strip()])
+    return [record.strip("\n").split("\x1f") for record in log.split("\x1e") if record.strip()]
+
+
+def commits(end, start=None):
+    """This plugin's commits reachable from `end` and not from `start`."""
+    since = ["^" + start] if start else []
+    if not int(git("rev-list", "--count", end, "^" + IMPORTED)):
+        return released(records(end, *since))
+    return released(records(IMPORTED, *since) + records(end, "^" + IMPORTED, *since, "--", "."))
 
 
 def released(records):
@@ -119,9 +132,14 @@ def section(version, date, changes):
 def releases():
     """(version, bump commit) for each manifest version change, oldest first."""
     found, seen = [], set()
-    for sha in git("log", "--reverse", "--format=%H", "--", MANIFEST).split():
+    # "./" names the path from this folder; without it git reads it from the repository root.
+    history = [(sha, MANIFEST) for sha in
+               git("log", "--reverse", "--format=%H", IMPORTED, "--", ":(top)" + MANIFEST).split()]
+    history += [(sha, "./" + MANIFEST) for sha in
+                git("log", "--reverse", "--format=%H", "HEAD", "^" + IMPORTED, "--", MANIFEST).split()]
+    for sha, path in history:
         try:
-            version = parse_version(json.loads(git("show", sha + ":" + MANIFEST))["version"])
+            version = parse_version(json.loads(git("show", sha + ":" + path))["version"])
         except (RuntimeError, KeyError, ValueError):
             continue
         if version not in seen:
@@ -139,15 +157,14 @@ def rebuild():
     for version, sha in releases():
         if version < FIRST_RELEASE:
             continue
-        revisions = [sha] if previous is None else [previous + ".." + sha]
-        sections.append(section(version, commit_date(sha), commits(revisions)))
+        sections.append(section(version, commit_date(sha), commits(sha, previous)))
         previous = sha
     return INTRO + "".join("\n" + text for text in reversed(sections))
 
 
 def pending():
     version, sha = releases()[-1]
-    changes = commits([sha + "..HEAD"])
+    changes = commits("HEAD", sha)
     return version, bump(version, changes), changes
 
 

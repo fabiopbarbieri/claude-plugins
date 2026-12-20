@@ -1,7 +1,10 @@
 """Commit parsing, version bump and changelog rendering for scripts/release.py."""
 import importlib.util
 from pathlib import Path
+import subprocess
+import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("release_semver", ROOT / "scripts/release.py")
@@ -50,6 +53,52 @@ class RevertTests(unittest.TestCase):
         self.assertEqual(semver.released(records), [])
 
 
+class MonorepoTests(unittest.TestCase):
+    """The plugin's history starts at the root of its old repository and goes on in plugins/test-progress."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="release-monorepo-")
+        self.addCleanup(temporary.cleanup)
+        self.top = Path(temporary.name)
+        self.plugin = self.top / "plugins/test-progress"
+        self.git("init", "-q", "-b", "main")
+        self.commit("✨ feat: first", {".claude-plugin/plugin.json": '{"version": "0.3.0"}'})
+        self.commit("🐛 fix: before the move", {"runner.mjs": "1"})
+        imported = self.git("rev-parse", "HEAD").strip()
+        self.plugin.mkdir(parents=True)
+        self.git("mv", ".claude-plugin", "runner.mjs", "plugins/test-progress/")
+        self.git("-c", "user.name=T", "-c", "user.email=t@example.invalid", "commit", "-qm", "🚚 chore: move")
+        for name, value in (("ROOT", self.plugin), ("IMPORTED", imported)):
+            patch = mock.patch.object(semver, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def git(self, *args):
+        config = ["-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+        return subprocess.run(["git", *config, *args], cwd=str(self.top), check=True, capture_output=True, text=True).stdout
+
+    def commit(self, message, files):
+        for name, text in files.items():
+            (self.top / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.top / name).write_text(text, encoding="utf-8")
+        self.git("add", "-A")
+        self.git("-c", "user.name=T", "-c", "user.email=t@example.invalid", "commit", "-qm", message)
+
+    def test_pending_spans_the_move_and_leaves_other_plugins_out(self):
+        self.commit("💥 feat(other)!: another plugin", {"plugins/other/a.txt": "1"})
+        version, following, changes = semver.pending()
+        self.assertEqual((version, following), ((0, 3, 0), (0, 3, 1)))
+        self.assertEqual([change["description"] for change in changes], ["before the move", "move"])
+        self.commit("✨ feat: after the move", {"plugins/test-progress/runner.mjs": "2"})
+        self.assertEqual(semver.pending()[1], (0, 4, 0))
+
+    def test_release_after_the_move_is_found(self):
+        self.commit("🔖 chore(release): test-progress 0.3.1",
+                    {"plugins/test-progress/.claude-plugin/plugin.json": '{"version": "0.3.1"}'})
+        self.assertEqual([version for version, _ in semver.releases()], [(0, 3, 0), (0, 3, 1)])
+        self.assertEqual(semver.pending()[1:], (None, []))
+
+
 class SectionTests(unittest.TestCase):
     def test_groups_dedupes_and_links_absolutely(self):
         text = semver.section((0, 7, 0), "2026-10-07", [change("feat(panel): a"), change("feat(panel): a"),
@@ -57,7 +106,7 @@ class SectionTests(unittest.TestCase):
         self.assertTrue(text.startswith("## [0.7.0] - 2026-10-07\n"))
         self.assertEqual(text.count("**panel:** a"), 1)
         self.assertNotIn("hidden", text)
-        self.assertIn("(https://github.com/fabiopbarbieri/claude-test-progress/commit/" + "a" * 40 + ")", text)
+        self.assertIn("(https://github.com/fabiopbarbieri/claude-plugins/commit/" + "a" * 40 + ")", text)
 
 
 if __name__ == "__main__":
