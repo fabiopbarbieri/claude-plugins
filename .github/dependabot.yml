@@ -19,8 +19,8 @@ updates:
         patterns: ["*"]
   - package-ecosystem: "maven"
     directories:
-      - "/adapters/junit"
-      - "/tests/dependencies/junit"
+      - "/plugins/test-progress/adapters/junit"
+      - "/plugins/test-progress/tests/dependencies/junit"
     ignore:
       # Built from this checkout, not a third-party Maven Central artifact.
       - dependency-name: "local.claude:test-progress-listener"
@@ -45,7 +45,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "pip"
-    directory: "/tests/dependencies/python310"
+    directory: "/plugins/test-progress/tests/dependencies/python310"
     ignore:
       # Keep the oldest pytest line covered in CI (pytest 7+ is supported).
       - dependency-name: "pytest"
@@ -65,7 +65,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "pip"
-    directory: "/tests/dependencies/python314"
+    directory: "/plugins/test-progress/tests/dependencies/python314"
     schedule:
       interval: weekly
       day: monday
@@ -81,7 +81,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "bundler"
-    directory: "/tests/dependencies/rspec"
+    directory: "/plugins/test-progress/tests/dependencies/rspec"
     ignore:
       # The adapter contract is RSpec Core 3.13.x.
       - dependency-name: "rspec*"
@@ -101,7 +101,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "bundler"
-    directory: "/tests/dependencies/rails72"
+    directory: "/plugins/test-progress/tests/dependencies/rails72"
     ignore:
       # Each Rails CI job stays in its series; this one also pins the
       # Minitest floor (5.20.0) declared as the minimum supported version.
@@ -123,7 +123,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "bundler"
-    directory: "/tests/dependencies/rails80"
+    directory: "/plugins/test-progress/tests/dependencies/rails80"
     ignore:
       - dependency-name: "rails"
         versions: [">= 8.1"]
@@ -145,7 +145,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "bundler"
-    directory: "/tests/dependencies/rails81"
+    directory: "/plugins/test-progress/tests/dependencies/rails81"
     ignore:
       - dependency-name: "rails"
         versions: [">= 8.2"]
@@ -166,7 +166,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "bundler"
-    directory: "/tests/dependencies/rails81-minitest6"
+    directory: "/plugins/test-progress/tests/dependencies/rails81-minitest6"
     ignore:
       - dependency-name: "rails"
         versions: [">= 8.2"]
@@ -188,7 +188,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "npm"
-    directory: "/tests/dependencies/angular9"
+    directory: "/plugins/test-progress/tests/dependencies/angular9"
     ignore:
       # The Angular 9 toolchain is frozen: it runs on Node 12 / npm 6 with a
       # lockfileVersion 1, and any update here (even security fixes) pulls a newer
@@ -207,7 +207,7 @@ updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
   - package-ecosystem: "npm"
-    directory: "/tests/dependencies/angular18"
+    directory: "/plugins/test-progress/tests/dependencies/angular18"
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -235,7 +235,7 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
   - package-ecosystem: "npm"
-    directory: "/tests/dependencies/playwright/versions/minimum"
+    directory: "/plugins/test-progress/tests/dependencies/playwright/versions/minimum"
     ignore:
       # Frozen at the oldest supported Playwright Test; updating it would move
       # the declared minimum instead of testing it.
@@ -247,7 +247,7 @@ updates:
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 3
   - package-ecosystem: "npm"
-    directory: "/tests/dependencies/playwright/versions/latest"
+    directory: "/plugins/test-progress/tests/dependencies/playwright/versions/latest"
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]

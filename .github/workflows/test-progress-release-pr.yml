@@ -1,8 +1,8 @@
-name: Release PR
+name: "test-progress: Release PR"
 
-# Opens or refreshes the release PR from Conventional Commits on main.
-# It writes only the release/next branch and its PR: merging the PR is the
-# distribution decision; tags and GitHub Releases stay human (docs/RELEASING.md).
+# Opens or refreshes test-progress's release PR from the Conventional Commits on main that
+# touch plugins/test-progress. It writes only the release/test-progress branch and its PR: merging the PR is the
+# distribution decision; tags and GitHub Releases stay human (plugins/test-progress/docs/RELEASING.md).
 on:
   push:
     branches: [main]
@@ -10,20 +10,24 @@ on:
 
 permissions: {}
 
+defaults:
+  run:
+    working-directory: plugins/test-progress
+
 concurrency:
-  group: release-pr
+  group: test-progress-release-pr
   cancel-in-progress: true
 
 jobs:
   release-pr:
-    if: github.repository == 'fabiopbarbieri/claude-test-progress'
+    if: github.repository == 'fabiopbarbieri/claude-plugins'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
     env:
-      BRANCH: release/next
+      BRANCH: release/test-progress
       # A PAT makes the PR run the required checks; GITHUB_TOKEN events do not.
       GH_TOKEN: ${{ secrets.RELEASE_PR_TOKEN || github.token }}
       REPOSITORY: ${{ github.repository }}
@@ -45,9 +49,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git commit -am "🔖 chore(release): $VERSION"
+          git commit -am "🔖 chore(release): test-progress $VERSION"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
-          title="🔖 chore(release): $VERSION"
+          title="🔖 chore(release): test-progress $VERSION"
           if [ -n "$(gh pr list --repo "$REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
             gh pr edit "$BRANCH" --repo "$REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/notes.md"
           else

@@ -51,6 +51,10 @@
           {
             "context": "Secrets (tree and history)",
             "integration_id": 15368
+          },
+          {
+            "context": "Marketplace",
+            "integration_id": 15368
           }
         ]
       }

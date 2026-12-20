@@ -6,7 +6,17 @@ body:
       value: |
         Use exemplos públicos e sintéticos, sem credenciais ou configurações reais.
         Uma issue prévia não é obrigatória para abrir um PR.
-        Vulnerabilidades devem ir pelo [canal privado](https://github.com/fabiopbarbieri/claude-test-progress/security/advisories/new).
+        Vulnerabilidades devem ir pelo [canal privado](https://github.com/fabiopbarbieri/claude-plugins/security/advisories/new).
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - agents-progress
+        - test-progress
+        - Repositório ou marketplace
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:

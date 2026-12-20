@@ -1,15 +1,22 @@
-name: Ruby adapter
+name: "test-progress: Ruby adapter"
 
 on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - 'plugins/test-progress/**'
+      - '.github/workflows/test-progress-ruby.yml'
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: plugins/test-progress
+
 concurrency:
-  group: ruby-${{ github.event.pull_request.number || github.ref }}
+  group: test-progress-ruby-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

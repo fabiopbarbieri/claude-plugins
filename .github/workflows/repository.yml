@@ -1,47 +1,47 @@
-name: Quality
+name: Repository
 
 on:
   push:
     branches: [main]
+  # No paths filter: these checks are required, and a filtered workflow would leave them pending.
   pull_request:
 
 permissions:
   contents: read
 
 concurrency:
-  group: quality-${{ github.event.pull_request.number || github.ref }}
+  group: repository-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Collector (Node ${{ matrix.node }}, Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      matrix:
-        include:
-          - node: '14.0.0'
-            python: '3.10'
-            requirements: tests/dependencies/python310/requirements.txt
-          - node: '24'
-            python: '3.14'
-            requirements: tests/dependencies/python314/requirements.txt
+  marketplace:
+    name: Marketplace
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      DISABLE_UPDATES: '1'
+      DISABLE_AUTOUPDATER: '1'
+      CLI_VERSION: 2.1.352
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: ${{ matrix.node }}
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python }}
-      - name: Install pytest fixture dependencies
-        env:
-          REQUIREMENTS: ${{ matrix.requirements }}
-        run: python -m pip install -r "$REQUIREMENTS"
-      - run: python scripts/check.py --smoke --pytest
-      - run: python scripts/check-long-running.py
+          node-version: '24'
+      - name: Catalog, plugin folders and root links
+        run: python3 -I scripts/check-marketplace.py
+      - name: Install the pinned Claude CLI
+        run: npm install --prefix "$RUNNER_TEMP/claude-cli" --no-audit --no-fund --save-exact "@anthropic-ai/claude-code@$CLI_VERSION"
+      - name: Validate the marketplace and install every plugin from it
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude-test-config"
+          cli="$RUNNER_TEMP/claude-cli/node_modules/.bin/claude"
+          "$cli" plugin validate . --strict
+          "$cli" plugin marketplace add "$GITHUB_WORKSPACE"
+          for plugin in plugins/*/; do
+            "$cli" plugin install "$(basename "$plugin")@fabio-claude-plugins"
+          done
 
   secrets:
     name: Secrets (tree and history)

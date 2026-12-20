@@ -6,14 +6,24 @@ body:
       value: |
         Este relato será público. Prefira uma reprodução sintética e revise os trechos antes de enviar.
         Não envie logs completos, .env, credenciais, dumps de ambiente ou configurações reais.
-        Para vulnerabilidades, use o [canal privado](https://github.com/fabiopbarbieri/claude-test-progress/security/advisories/new).
+        Para vulnerabilidades, use o [canal privado](https://github.com/fabiopbarbieri/claude-plugins/security/advisories/new).
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - agents-progress
+        - test-progress
+        - Repositório ou marketplace
+    validations:
+      required: true
   - type: textarea
     id: versions
     attributes:
       label: Versões e ambiente
-      description: Informe apenas o runner afetado. Use "não sei" ou "não se aplica" quando necessário.
+      description: Informe apenas o runner afetado (test-progress). Use "não sei" ou "não se aplica" quando necessário.
       placeholder: |
-        Plugin/mod test-progress (versão ou SHA):
+        Plugin (versão ou SHA):
         Claude Code:
         Sistema e versão (se Windows, nativo ou WSL):
         Shell e versão:

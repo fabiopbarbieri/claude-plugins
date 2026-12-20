@@ -1,15 +1,22 @@
-name: Mod integration
+name: "test-progress: Mod integration"
 
 on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - 'plugins/test-progress/**'
+      - '.github/workflows/test-progress-mod-integration.yml'
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: plugins/test-progress
+
 concurrency:
-  group: mod-${{ github.event.pull_request.number || github.ref }}
+  group: test-progress-mod-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -1,4 +1,4 @@
-name: Prepare release
+name: "test-progress: Prepare release"
 
 # Preparation only. Publishing remains a separate, explicitly approved human action.
 on:
@@ -15,8 +15,12 @@ on:
 
 permissions: {}
 
+defaults:
+  run:
+    working-directory: plugins/test-progress
+
 concurrency:
-  group: prepare-release
+  group: test-progress-prepare-release
   cancel-in-progress: false
 
 jobs:
@@ -29,6 +33,7 @@ jobs:
       actions: read
     steps:
       - name: Validate inputs before checkout
+        working-directory: ${{ github.workspace }}
         env:
           RELEASE_SHA: ${{ inputs.sha }}
           RELEASE_VERSION: ${{ inputs.version }}

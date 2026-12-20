@@ -1,15 +1,22 @@
-name: Rails adapter
+name: "test-progress: Rails adapter"
 
 on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - 'plugins/test-progress/**'
+      - '.github/workflows/test-progress-rails.yml'
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: plugins/test-progress
+
 concurrency:
-  group: rails-${{ github.event.pull_request.number || github.ref }}
+  group: test-progress-rails-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -1,15 +1,22 @@
-name: Java, Angular and Playwright adapters
+name: "test-progress: Java, Angular and Playwright adapters"
 
 on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - 'plugins/test-progress/**'
+      - '.github/workflows/test-progress-adapters.yml'
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: plugins/test-progress
+
 concurrency:
-  group: adapters-${{ github.event.pull_request.number || github.ref }}
+  group: test-progress-adapters-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
