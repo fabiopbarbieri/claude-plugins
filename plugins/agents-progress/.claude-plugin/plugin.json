@@ -6,8 +6,8 @@
     "name": "Fabio Barbieri",
     "url": "https://github.com/fabiopbarbieri"
   },
-  "homepage": "https://github.com/fabiopbarbieri/agents-progress",
-  "repository": "https://github.com/fabiopbarbieri/agents-progress",
+  "homepage": "https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/agents-progress",
+  "repository": "https://github.com/fabiopbarbieri/claude-plugins",
   "types": "./types/index.d.ts",
   "engines": {
     "claude-code": ">=2.1.337"

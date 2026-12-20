@@ -1,0 +1,19 @@
+{
+  "name": "fabio-claude-plugins",
+  "description": "Claude Code mods by Fabio Barbieri: live progress for subagents and test suites.",
+  "owner": {
+    "name": "Fabio Barbieri"
+  },
+  "plugins": [
+    {
+      "name": "agents-progress",
+      "source": "./plugins/agents-progress",
+      "description": "Progress bar above the prompt and a live panel of subagents, with model, tasks, context, cost and time."
+    },
+    {
+      "name": "test-progress",
+      "source": "./plugins/test-progress",
+      "description": "Progresso de testes por módulo no Claude Code: Java, Angular, Playwright, Python, Rails e Ruby."
+    }
+  ]
+}

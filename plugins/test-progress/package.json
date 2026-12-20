@@ -8,7 +8,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/fabiopbarbieri/claude-test-progress.git"
+    "url": "git+ssh://git@github.com/fabiopbarbieri/claude-plugins.git",
+    "directory": "plugins/test-progress"
   },
   "scripts": {
     "check": "python3 scripts/check.py"
