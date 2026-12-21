@@ -16,7 +16,7 @@ SHA = re.compile(r"[0-9a-f]{40}\Z")
 WORKFLOWS = ("repository.yml", "test-progress-quality.yml", "test-progress-ruby.yml", "test-progress-rails.yml",
              "test-progress-adapters.yml", "test-progress-mod-integration.yml", "test-progress-windows.yml")
 # Push workflows that prepare a release rather than gate it, or that belong to another plugin.
-NOT_GATES = ("test-progress-release-pr.yml", "agents-progress.yml")
+NOT_GATES = ("test-progress-release-pr.yml", "agents-progress.yml", "better-compact.yml")
 
 
 def require(condition, message):

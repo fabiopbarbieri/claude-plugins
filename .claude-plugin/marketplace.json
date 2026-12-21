@@ -1,6 +1,6 @@
 {
   "name": "fabio-claude-plugins",
-  "description": "Claude Code mods by Fabio Barbieri: live progress for subagents and test suites.",
+  "description": "Claude Code mods by Fabio Barbieri: live progress for subagents and test suites, and directed compaction.",
   "owner": {
     "name": "Fabio Barbieri"
   },
@@ -9,6 +9,11 @@
       "name": "agents-progress",
       "source": "./plugins/agents-progress",
       "description": "Progress bar above the prompt and a live panel of subagents, with model, tasks, context, cost and time."
+    },
+    {
+      "name": "better-compact",
+      "source": "./plugins/better-compact",
+      "description": "Compactação com um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico."
     },
     {
       "name": "test-progress",

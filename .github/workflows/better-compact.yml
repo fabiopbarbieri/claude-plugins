@@ -1,0 +1,61 @@
+name: better-compact
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'plugins/better-compact/**'
+      - '.github/workflows/better-compact.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: plugins/better-compact
+
+concurrency:
+  group: better-compact-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mod:
+    name: Claude ${{ matrix.cli }} mod tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Latest tested release: full strict validation and test suite.
+          - cli: 2.1.352
+            strict: true
+    env:
+      DISABLE_UPDATES: '1'
+      DISABLE_AUTOUPDATER: '1'
+      CLI_VERSION: ${{ matrix.cli }}
+      STRICT: ${{ matrix.strict }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      # Official npm distribution, in an isolated prefix.
+      # https://code.claude.com/docs/en/setup#install-with-npm
+      - name: Install the pinned Claude CLI
+        run: npm install --prefix "$RUNNER_TEMP/claude-cli" --no-audit --no-fund --save-exact "@anthropic-ai/claude-code@$CLI_VERSION"
+      # The test kit needs no account, API key, model or network call.
+      # https://code.claude.com/docs/en/plugins/mods/test
+      - name: Validate and test the mod
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude-test-config"
+          cli="$RUNNER_TEMP/claude-cli/node_modules/.bin/claude"
+          test "$("$cli" --version)" = "$CLI_VERSION (Claude Code)"
+          strict=()
+          if [ "$STRICT" = true ]; then strict=(--strict); fi
+          "$cli" plugin validate . "${strict[@]}"
+          "$cli" plugin validate .claude-plugin/plugin.json "${strict[@]}"
+          "$cli" plugin test .

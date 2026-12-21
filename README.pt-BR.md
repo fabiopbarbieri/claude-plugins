@@ -7,6 +7,7 @@
 | Plugin | O que faz | Claude Code |
 | --- | --- | --- |
 | [agents-progress](plugins/agents-progress/README.pt-BR.md) | Uma faixa de progresso acima do prompt e um painel ao vivo de cada subagente: modelo, tarefas, contexto, custo e tempo. | 2.1.337+ |
+| [better-compact](plugins/better-compact/README.md) | A compactação automática usa um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico. | testado na 2.1.352 |
 | [test-progress](plugins/test-progress/README.md) | Roda suas suítes de teste em segundo plano e mostra o progresso por módulo: JUnit, Karma, Playwright, pytest, RSpec e Rails. | 2.1.296+ |
 
 ## Instalar
@@ -16,6 +17,7 @@ Adicione o marketplace uma vez e instale os plugins que quiser:
 ```bash
 claude plugin marketplace add fabiopbarbieri/claude-plugins
 claude plugin install agents-progress@fabio-claude-plugins
+claude plugin install better-compact@fabio-claude-plugins
 claude plugin install test-progress@fabio-claude-plugins
 ```
 
