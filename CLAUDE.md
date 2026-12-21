@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A Claude Code marketplace with two mods: `plugins/agents-progress` (guide: [its CLAUDE.md](plugins/agents-progress/.claude/CLAUDE.md)) and `plugins/test-progress` (guide: [its CONTRIBUTING.md](plugins/test-progress/CONTRIBUTING.md), in Portuguese). They share no code. Run a plugin's commands from its folder.
+A Claude Code marketplace with three mods: `plugins/agents-progress` (guide: [its CLAUDE.md](plugins/agents-progress/.claude/CLAUDE.md)), `plugins/better-compact` (guide: [its CLAUDE.md](plugins/better-compact/.claude/CLAUDE.md)) and `plugins/test-progress` (guide: [its CONTRIBUTING.md](plugins/test-progress/CONTRIBUTING.md), in Portuguese). They share no code. Run a plugin's commands from its folder.
 
 ## Names that installs depend on
 
@@ -17,6 +17,7 @@ A Claude Code marketplace with two mods: `plugins/agents-progress` (guide: [its 
 claude plugin validate . --strict                                     # the catalog
 python3 -I scripts/check-marketplace.py
 (cd plugins/agents-progress && claude plugin validate . --strict && claude plugin test . && python3 -I scripts/check-consistency.py)
+(cd plugins/better-compact && claude plugin validate . --strict && claude plugin test .)
 (cd plugins/test-progress && claude plugin validate . --strict && claude plugin test . && python3 scripts/check.py --smoke)
 (cd plugins/test-progress && python3 -B -m unittest discover -s tests/release -p 'test_*.py')
 ```
@@ -32,4 +33,4 @@ python3 -I scripts/check-marketplace.py
 - Gitmoji plus Conventional Commits, in English (`✨ feat(pane): …`). Keep a commit inside one plugin: test-progress computes its version from the commits that touch its folder, so a `feat` that also touches it bumps it.
 - `main` changes only through pull requests. The maintainer merges with the ruleset bypass (`gh pr merge N --merge --admin`).
 - Merge with a merge commit or rebase. Never rewrite `main`: tags, changelog links and `IMPORTED` in `plugins/test-progress/scripts/release.py` point at original SHAs.
-- agents-progress releases by hand ([its CLAUDE.md](plugins/agents-progress/.claude/CLAUDE.md)); test-progress through a generated pull request ([RELEASING](plugins/test-progress/docs/RELEASING.md)). Tags are `<plugin>--v<version>`.
+- agents-progress releases by hand ([its CLAUDE.md](plugins/agents-progress/.claude/CLAUDE.md)); better-compact by hand too ([its CLAUDE.md](plugins/better-compact/.claude/CLAUDE.md)); test-progress through a generated pull request ([RELEASING](plugins/test-progress/docs/RELEASING.md)). Tags are `<plugin>--v<version>`.
