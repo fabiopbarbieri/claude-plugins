@@ -1,0 +1,13 @@
+# Changelog
+
+Mudanças notáveis do better-compact. O projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-20
+
+Primeira versão publicada. O mod era o `compactar-com-prompt`, de um marketplace local.
+
+### Adicionado
+
+- Compactação automática (`auto`, `precompute` e fim de turno) com um prompt direcionado, escrito pelo próprio modelo por um fork da conversa, sem ferramentas.
+- Comando `/better-compact on|off|status|prompt`.
+- Opções `margemPct`, `tetoForkSeg` e `modoPrecompute`.

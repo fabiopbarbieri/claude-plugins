@@ -1,0 +1,37 @@
+{
+  "name": "better-compact",
+  "version": "0.1.0",
+  "description": "A compactação automática usa um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico.",
+  "author": {
+    "name": "Fabio Barbieri",
+    "url": "https://github.com/fabiopbarbieri"
+  },
+  "homepage": "https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/better-compact",
+  "repository": "https://github.com/fabiopbarbieri/claude-plugins",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "margemPct": {
+      "type": "number",
+      "title": "Margem antes do limite (%)",
+      "description": "Gatilho do fim de turno = limite de autocompact menos esta porcentagem dele.",
+      "default": 1
+    },
+    "tetoForkSeg": {
+      "type": "number",
+      "title": "Teto do fork (segundos)",
+      "description": "Tempo máximo para o modelo escrever o prompt; passado isso a compactação segue normal.",
+      "default": 180
+    },
+    "modoPrecompute": {
+      "type": "string",
+      "title": "Reaproveitar precompute",
+      "description": "instructions: repassa o prompt do precompute ao auto; puro: deixa o auto sem instructions.",
+      "default": "instructions",
+      "options": [
+        "instructions",
+        "puro"
+      ]
+    }
+  }
+}
