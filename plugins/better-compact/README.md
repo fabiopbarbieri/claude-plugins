@@ -2,6 +2,8 @@
 
 Mod do Claude Code: em vez do resumo genérico, a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa (fork com a conversa inteira, sem ferramentas). O prompt cobre papel e objetivo, ordens em vigor, regras literais, decisões, situação com números, agentes e processos, caminhos, erros, pergunta pendente e próximos passos.
 
+> **Preview.** O mod é novo e tem limites conhecidos, listados em [Limites](#limites).
+
 ## Instalação
 
 ```bash

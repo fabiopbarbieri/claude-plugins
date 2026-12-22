@@ -29,6 +29,7 @@ python3 -I scripts/check-marketplace.py
 - Each page restates its plugin's README, which stays the source of truth. A README change to behaviour, options, install commands or versions goes to that plugin's page in the same pull request, as its own commit: a commit that touches only `docs/` bumps no plugin.
 - `docs/assets/img/` holds copies of the plugins' pictures, because Pages cannot reach `plugins/`. Copy them again when the originals are redrawn.
 - Links inside `docs/` are relative: the site is served under `/claude-plugins/`.
+- The pages are in pt-BR. `DESIGN.md` records the visual system and `PRODUCT.md` the brief: read both before changing how a page looks or what it claims.
 
 ## CI
 
