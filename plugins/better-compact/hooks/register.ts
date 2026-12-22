@@ -47,7 +47,7 @@ function limpar(t: string): string {
     .replace(/AKIA[0-9A-Z]{16}/g, '[segredo]')
 }
 
-let margemPct = 1
+let margemPct = 4
 let tetoMs = 180_000
 let modoPrecompute = 'instructions'
 
@@ -188,7 +188,7 @@ const fimDeTurno = async ($: EngineInterface, g: number) => {
 
 
 export const register: Register = (on, options) => {
-  margemPct = Number(options?.margemPct ?? 1)
+  margemPct = Number(options?.margemPct ?? 4)
   tetoMs = Math.max(1, Number(options?.tetoForkSeg ?? 180)) * 1000
   modoPrecompute = String(options?.modoPrecompute ?? 'instructions')
 

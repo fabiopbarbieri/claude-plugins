@@ -1,6 +1,6 @@
 {
   "name": "better-compact",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A compactação automática usa um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico.",
   "author": {
     "name": "Fabio Barbieri",
@@ -15,7 +15,7 @@
       "type": "number",
       "title": "Margem antes do limite (%)",
       "description": "Gatilho do fim de turno = limite de autocompact menos esta porcentagem dele.",
-      "default": 1
+      "default": 4
     },
     "tetoForkSeg": {
       "type": "number",
