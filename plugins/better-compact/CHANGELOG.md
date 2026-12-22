@@ -4,6 +4,10 @@ Mudanças notáveis do better-compact. O projeto segue o [Semantic Versioning](h
 
 ## [Unreleased]
 
+### Alterado
+
+- O mod passa a ser apresentado como preview no README, no catálogo do marketplace e no site.
+
 ## [0.1.1] - 2026-12-22
 
 ### Alterado
