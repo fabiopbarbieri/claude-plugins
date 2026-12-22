@@ -13,7 +13,7 @@
     {
       "name": "better-compact",
       "source": "./plugins/better-compact",
-      "description": "Compactação com um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico."
+      "description": "Preview. Compactação com um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico."
     },
     {
       "name": "test-progress",

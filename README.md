@@ -4,10 +4,12 @@
 
 [Claude Code mods](https://code.claude.com/docs/en/plugins/mods/create) by Fabio Barbieri, in one marketplace. Independent of Anthropic.
 
+Each mod has a page that shows the problem it solves and how: [fabiopbarbieri.github.io/claude-plugins](https://fabiopbarbieri.github.io/claude-plugins/) (in Portuguese).
+
 | Plugin | What it does | Claude Code |
 | --- | --- | --- |
 | [agents-progress](plugins/agents-progress/README.md) | A progress band above the prompt and a live pane of every subagent: model, tasks, context, cost and time. | 2.1.337+ |
-| [better-compact](plugins/better-compact/README.md) | Automatic compaction uses a directed prompt written by the model itself, instead of the generic summary. Documentation in Portuguese. | tested on 2.1.352 |
+| [better-compact](plugins/better-compact/README.md) (preview) | Automatic compaction uses a directed prompt written by the model itself, instead of the generic summary. Documentation in Portuguese. | tested on 2.1.352 |
 | [test-progress](plugins/test-progress/README.md) | Runs your test suites in the background and shows their progress per module: JUnit, Karma, Playwright, pytest, RSpec and Rails. Documentation in Portuguese. | 2.1.296+ |
 
 ## Install
