@@ -63,24 +63,25 @@
   /* ───────── agents-progress ───────── */
   const A = $('[data-sim="agents"]');
   if (A) {
+    const PLATE = { planned: 'Planejados', running: 'Em execução', finished: 'Concluídos' };
     const TIER = { green: 'light · Haiku', buff: 'careful · Opus', coral: 'heavy · Opus', blue: 'medium · Sonnet' };
     const T = [
-      { n: 1, title: 'Map the export code paths', c: 'green', model: 'Haiku 5.5 medium', notes: ['listing the routes', 'tracing the exporters', 'checking the callers', 'listed 6 entry points'], ctx: 42, tok: 84, cost: .04, sec: 95 },
-      { n: 2, title: 'Design the CSV writer', c: 'buff', model: 'Opus 5.5 high', notes: ['reading the export code', 'comparing two layouts', 'sketching the API', 'checking edge cases', 'API agreed'], ctx: 24, tok: 239, cost: .41, sec: 95 },
-      { n: 3, title: 'Audit the upload limits', c: 'coral', model: 'Opus 5.5 xhigh', notes: ['finding the limits', 'reading the size checks', 'testing large files', 'checking the proxy', 'limits written down'], ctx: 47, tok: 475, cost: .875, sec: 350 },
-      { n: 4, title: 'Implement the CSV writer', c: 'blue', model: 'Sonnet 5.5 high', notes: ['setting up the module', 'writing the header row', 'streaming rows to disk', 'escaping the quotes', 'adding tests', 'tests pass'], ctx: 68, tok: 682, cost: .64, sec: 560 },
-      { n: 5, title: 'Document the export flags', c: 'green', model: 'Haiku 5.5 medium', notes: ['reading the flags', 'writing the table', 'flags documented'], ctx: 30, tok: 60, cost: .03, sec: 70 },
+      { n: 1, title: 'Mapear os caminhos da exportação', c: 'green', model: 'Haiku 5.5 medium', notes: ['listando as rotas', 'seguindo os exportadores', 'conferindo quem chama', '6 pontos de entrada listados'], ctx: 42, tok: 84, cost: .04, sec: 95 },
+      { n: 2, title: 'Projetar o escritor de CSV', c: 'buff', model: 'Opus 5.5 high', notes: ['lendo o código da exportação', 'comparando dois layouts', 'esboçando a API', 'conferindo casos de borda', 'API definida'], ctx: 24, tok: 239, cost: .41, sec: 95 },
+      { n: 3, title: 'Auditar os limites de upload', c: 'coral', model: 'Opus 5.5 xhigh', notes: ['procurando os limites', 'lendo as checagens de tamanho', 'testando arquivos grandes', 'conferindo o proxy', 'limites anotados'], ctx: 47, tok: 475, cost: .875, sec: 350 },
+      { n: 4, title: 'Implementar o escritor de CSV', c: 'blue', model: 'Sonnet 5.5 high', notes: ['criando o módulo', 'escrevendo o cabeçalho', 'gravando linhas em disco', 'escapando as aspas', 'adicionando testes', 'testes passam'], ctx: 68, tok: 682, cost: .64, sec: 560 },
+      { n: 5, title: 'Documentar as flags da exportação', c: 'green', model: 'Haiku 5.5 medium', notes: ['lendo as flags', 'escrevendo a tabela', 'flags documentadas'], ctx: 30, tok: 60, cost: .03, sec: 70 },
     ];
     const stage = $('.stage', A);
     stage.innerHTML =
       '<div class="strip band" data-c="violet" hidden><div class="tab">' + icon('dot', 'solid') + '</div><div class="body cells">' +
-      '<div><span class="lbl">Flow</span><span class="val">Ship the CSV export</span></div>' +
-      '<div><span class="lbl">Accepted</span><span class="boxes-row" data-k="boxes">' + '<i></i>'.repeat(5) + '</span></div>' +
-      '<div><span class="lbl">Tasks</span><span class="val" data-k="tasks">0/5</span></div>' +
-      '<div><span class="lbl">Done</span><span class="val" data-k="pct">0%</span></div>' +
-      '<div><span class="lbl">Crew</span><span class="val">×5</span></div></div></div>' +
+      '<div><span class="lbl">Fluxo</span><span class="val">Entregar a exportação CSV</span></div>' +
+      '<div><span class="lbl">Aceitas</span><span class="boxes-row" data-k="boxes">' + '<i></i>'.repeat(5) + '</span></div>' +
+      '<div><span class="lbl">Tarefas</span><span class="val" data-k="tasks">0/5</span></div>' +
+      '<div><span class="lbl">Concluído</span><span class="val" data-k="pct">0%</span></div>' +
+      '<div><span class="lbl">Equipe</span><span class="val">×5</span></div></div></div>' +
       '<div class="bays">' + ['planned', 'running', 'finished'].map(b =>
-        '<section class="bay"><h3 class="plate"><span>' + b + '</span><span data-n="' + b + '">0</span></h3><div class="slot" data-bay="' + b + '" data-empty="none"></div></section>').join('') + '</div>';
+        '<section class="bay"><h3 class="plate"><span>' + PLATE[b] + '</span><span data-n="' + b + '">0</span></h3><div class="slot" data-bay="' + b + '" data-empty="nenhum"></div></section>').join('') + '</div>';
     const band = $('.band', stage), bay = Object.fromEntries($$('[data-bay]', stage).map(e => [e.dataset.bay, e]));
     const el = {};
     const count = () => $$('[data-n]', stage).forEach(s => (s.textContent = bay[s.dataset.n].children.length));
@@ -113,15 +114,15 @@
     };
     const S = [];
     const by = n => T[n - 1];
-    S.push(() => { say(A, '', 'You: “Ship the CSV export: split it into tasks and hand them to subagents.”'); return 2200; });
-    S.push(a => { band.hidden = false; T.forEach(t => { mark(t, 'planned'); bay.planned.append(el[t.n]); }); count(); say(A, '1', 'Claude reports the plan through the progress tool. The band appears.'); return 2600; });
-    const start = (...ns) => S.push(a => { ns.forEach(n => { mark(by(n), 'running'); step(by(n), 0); fly(el[n], bay.running, a); }); count(); say(A, '2', 'Each subagent is briefed to report its own steps.'); return 1900; });
+    S.push(() => { say(A, '', 'Você: “Entregue a exportação CSV: divida em tarefas e passe para subagentes.”'); return 2200; });
+    S.push(a => { band.hidden = false; T.forEach(t => { mark(t, 'planned'); bay.planned.append(el[t.n]); }); count(); say(A, '1', 'O Claude reporta o plano pela ferramenta progress. A faixa aparece.'); return 2600; });
+    const start = (...ns) => S.push(a => { ns.forEach(n => { mark(by(n), 'running'); step(by(n), 0); fly(el[n], bay.running, a); }); count(); say(A, '2', 'Cada subagente recebe o pedido de reportar os próprios passos.'); return 1900; });
     const tick = (n, d) => S.push(a => {
       const t = by(n); step(t, d);
       if (d === t.notes.length) { mark(t, 'finished'); fly(el[n], bay.finished, a, true); count(); }
       say(A, '2', 'step { done: ' + d + ', total: ' + t.notes.length + ', note: "' + t.notes[d - 1] + '" }', true); return 850;
     });
-    const accept = d => S.push(() => { setBand(d); say(A, '3', 'Claude accepts the result and reports it. Tasks ' + d + '/5.'); return 1500; });
+    const accept = d => S.push(() => { setBand(d); say(A, '3', 'O Claude aceita o resultado e reporta. Tarefas ' + d + '/5.'); return 1500; });
     start(1, 2);
     [[1, 1], [2, 1], [1, 2], [2, 2], [1, 3], [2, 3], [1, 4]].forEach(p => tick(...p)); accept(1);
     tick(2, 4); tick(2, 5); accept(2);
@@ -131,7 +132,7 @@
     [[3, 3], [4, 4], [3, 4], [4, 5], [3, 5]].forEach(p => tick(...p)); accept(3);
     tick(4, 6); accept(4);
     start(5); tick(5, 1); tick(5, 2); tick(5, 3); accept(5);
-    S.push(() => { say(A, '3', 'The flow is reported finished. The band steps aside 10 seconds later.'); return 2800; });
+    S.push(() => { say(A, '3', 'O fluxo é reportado como concluído. A faixa sai de cena 10 segundos depois.'); return 2800; });
     S.push(() => { band.hidden = true; return 1600; });
     const ctl = drive(A, { reset, steps: S, poster, rest: 1200 });
     $('[data-act="replay"]', A).addEventListener('click', () => ctl.restart());

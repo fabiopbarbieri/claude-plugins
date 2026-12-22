@@ -41,10 +41,9 @@
 <main id="main">
 <div class="masthead">
 <div class="tab"><span>better-compact</span></div>
-<div class="lead"><h1>Antes de compactar, o modelo escreve o que importa.</h1>
-<p class="sub">Mod do Claude Code. Em vez do resumo genérico, a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa inteira.</p></div>
+<div class="lead"><h1>Antes de compactar, o modelo escreve o que importa.</h1></div>
 <dl class="boxes">
-<div><dt>Tipo</dt><dd>Mod do Claude Code</dd></div>
+<div><dt>Estado</dt><dd><span class="stamp">Preview</span> <a href="#limits">o que falta provar</a></dd></div>
 <div><dt>Testado em</dt><dd>Claude Code 2.1.352</dd></div>
 <div><dt>Comando</dt><dd>/better-compact</dd></div>
 <div><dt>Idioma</dt><dd>Português (Brasil)</dd></div>
@@ -54,8 +53,7 @@
 </div>
 
 <section class="sector first" aria-labelledby="live"><div class="wrap">
-<div class="head"><h2 id="live">Uma compactação, do gatilho ao resumo.</h2>
-<p class="lede">Escolha o caminho e veja o que o mod faz quando a conversa chega perto do limite de autocompact.</p></div>
+<div class="head"><h2 id="live">Uma compactação, do gatilho ao resumo.</h2></div>
 <div class="stack"><div class="board" data-sim="compact">
 <div class="board-head"><div class="tabs" role="group" aria-label="Caminho">
 <button class="btn" type="button" data-sc="mid" aria-pressed="true"><span>Meio de turno</span></button>
@@ -83,7 +81,6 @@
 </div>
 <p class="caption"><span class="k"></span><span class="x"></span></p>
 </div></div>
-<p class="note">Desenho fora de escala: com a margem padrão de 4%, o gatilho fica perto do limite. A lista é a ordem que o prompt do mod pede; o modelo cobre só o que existir na conversa.</p>
 </div></section>
 
 <section class="sector" aria-labelledby="why"><div class="wrap">
@@ -144,7 +141,7 @@ Seja direto e específico: nomes, números e caminhos exatos valem mais que desc
 
 <section class="sector" aria-labelledby="limits"><div class="wrap">
 <div class="head"><h2 id="limits">O que ele custa e o que ainda não provou.</h2>
-<p class="lede">É a primeira versão publicada. Estes são os limites conhecidos, como estão no README.</p></div>
+<p class="lede">Estes são os limites conhecidos, como estão no README.</p></div>
 <div class="points">
 <div><h3>Você espera o fork</h3><p>Em Haiku e Opus o fork levou de 9 a 16 segundos no meio do turno, durante os quais a pessoa espera.</p></div>
 <div><h3>Quase tudo cai no meio do turno</h3><p>Com a margem padrão de 4%, a faixa do gatilho de fim de turno é estreita: um turno que cresce mais do que isso compacta no meio.</p></div>
