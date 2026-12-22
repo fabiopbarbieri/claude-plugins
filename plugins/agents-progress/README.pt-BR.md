@@ -172,7 +172,7 @@ Defina em `/config`.
 
 ## Bom saber
 
-- **O custo é uma estimativa.** Quando o engine informa o custo (`/cost`) ou a janela de contexto do agente em `$.agent.list()`, o painel usa esses valores; senão, estima pelas contagens de tokens e pela tabela `PRICES` em `hooks/model.ts` (incluindo Fable 5.2, Opus 5.5, Sonnet 5.5 e Haiku 5.5 com contexto de 1M), não sendo uma fatura.
+- **O custo é uma estimativa.** Quando o engine informa o custo (`/cost`) ou a janela de contexto do agente em `$.agent.list()`, o painel usa esses valores; senão, estima pelas contagens de tokens e pela tabela `PRICES` em `hooks/model.ts` (incluindo Fable 5.2, Opus 5.5, Opus 5.6, Sonnet 5.5, Sonnet 5.6 e Haiku 5.5 com contexto de 1M), não sendo uma fatura.
 - **Os resumos de progresso do próprio Claude Code não são usados.** A faixa e o painel desenham a partir das ferramentas do mod e das contagens de tokens de cada execução. Para poupar as requisições que escrevem esses resumos, defina `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1`.
 - **O Code Mode funciona.** No [Code Mode](https://code.claude.com/docs/en/code-mode), em que o Claude escreve JavaScript que chama as ferramentas, a faixa e o painel acompanham as chamadas que o código faz. Um Agent chamado do código volta na hora, com a execução em segundo plano, então a skill reporta o plano pelo código e só fecha o fluxo depois que as execuções terminam.
 
