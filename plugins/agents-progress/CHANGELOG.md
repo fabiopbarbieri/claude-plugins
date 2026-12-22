@@ -4,9 +4,15 @@ All notable changes to agents-progress. The project follows [Semantic Versioning
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-22
+
 ### Changed
 
 - The mod moved to the [claude-plugins](https://github.com/fabiopbarbieri/claude-plugins) repository and its marketplace is now `fabio-claude-plugins`, so it installs as `agents-progress@fabio-claude-plugins`. The old repository is archived: an install from it gets no new versions until it is moved (see *Moving from the old repository* in the README).
+
+### Fixed
+
+- Fallback cost estimate for Opus 5.6 (`$4/$20`, `$0.20` cache reads) and Sonnet 5.6 (`$2/$10`, `$0.10` cache reads), which Claude Code 2.1.354 brought: they fell to the generic Opus and Sonnet rows of `PRICES`.
 
 ## [2.0.0] - 2026-12-09
 
