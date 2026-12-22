@@ -83,7 +83,7 @@
 </div>
 <p class="caption"><span class="k"></span><span class="x"></span></p>
 </div></div>
-<p class="note">Desenho fora de escala: com a margem padrão de 1%, o gatilho fica colado no limite. A lista é a ordem que o prompt do mod pede; o modelo cobre só o que existir na conversa.</p>
+<p class="note">Desenho fora de escala: com a margem padrão de 4%, o gatilho fica perto do limite. A lista é a ordem que o prompt do mod pede; o modelo cobre só o que existir na conversa.</p>
 </div></section>
 
 <section class="sector" aria-labelledby="why"><div class="wrap">
@@ -105,7 +105,7 @@
 <div><h3>O mod percebe que a compactação vem</h3><p>Há dois momentos. No meio do turno, o caminho mais comum, um hook em <code>session.compact</code> pega a compactação automática na hora em que ela dispara. No fim do turno, o mod confere se os tokens passaram do gatilho.</p><p class="dim">Só a conversa principal entra. <code>/compact</code> manual e subagentes ficam intocados.</p></div>
 <div class="fig">
 <div class="strip" data-c="violet"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="body cells"><div><span class="lbl">Meio de turno</span><span class="val">session.compact: auto e precompute</span></div></div></div>
-<div class="strip" data-c="buff"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg></div><div class="body cells"><div><span class="lbl">Fim de turno</span><span class="val">tokens ≥ limite − margemPct (padrão 1%)</span></div></div></div>
+<div class="strip" data-c="buff"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg></div><div class="body cells"><div><span class="lbl">Fim de turno</span><span class="val">tokens ≥ limite − margemPct (padrão 4%)</span></div></div></div>
 </div></li>
 <li><span class="num" aria-hidden="true">2</span>
 <div><h3>Um fork escreve o prompt</h3><p>O modelo recebe a conversa inteira, sem ferramentas, e responde só com as instruções da compactação: dez pontos em ordem, no máximo 1.800 palavras, com nomes, números e caminhos exatos.</p><p class="dim">Segredos ficam de fora: o prompt manda dizer só onde eles ficam.</p></div>
@@ -136,7 +136,7 @@ Seja direto e específico: nomes, números e caminhos exatos valem mais que desc
 </tbody></table>
 <table class="ledger"><caption>Opções, em <code>pluginConfigs</code> (só em escopo de usuário)</caption>
 <thead><tr><th>Opção</th><th>Padrão</th><th>O que faz</th></tr></thead><tbody>
-<tr><td>margemPct</td><td data-l="Padrão"><code>1</code></td><td>Gatilho do fim de turno: limite de autocompact menos esta porcentagem dele.</td></tr>
+<tr><td>margemPct</td><td data-l="Padrão"><code>4</code></td><td>Gatilho do fim de turno: limite de autocompact menos esta porcentagem dele.</td></tr>
 <tr><td>tetoForkSeg</td><td data-l="Padrão"><code>180</code></td><td>Tempo máximo, em segundos, para o modelo escrever o prompt.</td></tr>
 <tr><td>modoPrecompute</td><td data-l="Padrão"><code>instructions</code></td><td><code>instructions</code> repassa ao <code>auto</code> o prompt do precompute, o que na pior hipótese custa um resumo. <code>puro</code> deixa o <code>auto</code> sem instruções.</td></tr>
 </tbody></table>
@@ -147,7 +147,7 @@ Seja direto e específico: nomes, números e caminhos exatos valem mais que desc
 <p class="lede">É a primeira versão publicada. Estes são os limites conhecidos, como estão no README.</p></div>
 <div class="points">
 <div><h3>Você espera o fork</h3><p>Em Haiku e Opus o fork levou de 9 a 16 segundos no meio do turno, durante os quais a pessoa espera.</p></div>
-<div><h3>Quase tudo cai no meio do turno</h3><p>Com margem de 1%, o gatilho de fim de turno é estreito.</p></div>
+<div><h3>Quase tudo cai no meio do turno</h3><p>Com a margem padrão de 4%, a faixa do gatilho de fim de turno é estreita: um turno que cresce mais do que isso compacta no meio.</p></div>
 <div><h3>precompute para auto, sem prova prática</h3><p>O motor não emitiu <code>precompute</code> em janela de 100 mil, nem em Haiku nem em Opus. Essa lógica está coberta só por testes unitários.</p></div>
 <div><h3>Aparece como manual</h3><p>No transcript, a compactação do mod aparece como <code>manual</code>. O caminho real fica no <code>status</code>.</p></div>
 <div><h3>Sempre em português</h3><p>O prompt da compactação e as mensagens do mod são em português do Brasil.</p></div>
