@@ -4,6 +4,8 @@ Mudanças notáveis do better-compact. O projeto segue o [Semantic Versioning](h
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
 ### Alterado
 
 - Padrão de `margemPct` de 1% para 4%: a compactação no fim do turno começa um pouco antes do limite. Quem já definiu a opção mantém o próprio valor.
