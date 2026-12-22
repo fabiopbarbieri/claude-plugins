@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>better-compact: compactação com um prompt escrito pelo modelo</title>
+<meta name="description" content="Mod do Claude Code: a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa, em vez do resumo genérico.">
+<meta property="og:title" content="better-compact: compactação com um prompt escrito pelo modelo">
+<meta property="og:description" content="Mod do Claude Code: a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa, em vez do resumo genérico.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131816'/%3E%3Crect x='5' y='7' width='22' height='5' fill='%23f0906a'/%3E%3Crect x='5' y='14' width='22' height='5' fill='%23c5b4f4'/%3E%3Crect x='5' y='21' width='22' height='5' fill='%23a2d9ad'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root { --page: var(--violet); }</style>
+</head>
+<body>
+<!-- Contrato de direção: veja o comentário de abertura de ../index.html -->
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.6-5.4M19 4v4.5h-4.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M5 15V5h10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 13v4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.100a3 3 0 0 1 .8 2.100c0 3.1-1.9 3.8-3.6 4 .3.3.600.8.600 1.500v2.200c0 .2.1.500.6.400A8 8 0 0 0 8 .2z"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+<a class="designator" href="../" aria-label="fabio-claude-plugins: Todos os plugins"><i></i><span>fabio-claude-plugins</span></a>
+<nav aria-label="Plugins"><a href="../agents-progress/">agents-progress</a><a href="../better-compact/" aria-current="page">better-compact</a><a href="../test-progress/">test-progress</a><a href="https://github.com/fabiopbarbieri/claude-plugins" aria-label="GitHub"><svg class="i solid" aria-hidden="true"><use href="#i-github"/></svg></a></nav>
+</div></header>
+<main id="main">
+<div class="masthead">
+<div class="tab"><span>better-compact</span></div>
+<div class="lead"><h1>Antes de compactar, o modelo escreve o que importa.</h1></div>
+<dl class="boxes">
+<div><dt>Estado</dt><dd><span class="stamp">Preview</span> <a href="#limits">o que falta provar</a></dd></div>
+<div><dt>Testado em</dt><dd>Claude Code 2.1.352</dd></div>
+<div><dt>Comando</dt><dd>/better-compact</dd></div>
+<div><dt>Idioma</dt><dd>Português (Brasil)</dd></div>
+</dl>
+<div class="cmd"><pre id="install" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install better-compact@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>better-compact@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+</div>
+
+<section class="sector first" aria-labelledby="live"><div class="wrap">
+<div class="head"><h2 id="live">Uma compactação, do gatilho ao resumo.</h2></div>
+<div class="stack"><div class="board" data-sim="compact">
+<div class="board-head"><div class="tabs" role="group" aria-label="Caminho">
+<button class="btn" type="button" data-sc="mid" aria-pressed="true"><span>Meio de turno</span></button>
+<button class="btn" type="button" data-sc="end" aria-pressed="false"><span>Fim de turno</span></button>
+<button class="btn" type="button" data-sc="fail" aria-pressed="false"><span>Se o fork falhar</span></button>
+</div><div class="tools"><button class="btn quiet" type="button" data-act="toggle" data-pause="Pausar" data-play="Continuar" data-step="Próximo passo"><svg class="i " aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button></div></div>
+<div class="gauge" style="--v:.74;--c:0"><div class="track"><b class="carry"></b><b class="fill"></b><span class="mark trg"><span>gatilho</span></span><span class="mark lim"><span>limite de autocompact</span></span></div><p class="read">Tokens da conversa: <b>abaixo do gatilho</b></p></div>
+<div class="fork">
+<div>
+<article class="strip who" data-c="violet"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-fork"/></svg></div><div class="body"><b>Fork do modelo</b><span class="soft">Recebe a conversa inteira, sem ferramentas, e responde só com o prompt.</span><span data-k="secs"></span></div></article>
+<article class="strip who plain" data-c="paper" hidden><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-skip"/></svg></div><div class="body"><b>Compactação normal</b><span class="soft">Sem o prompt do mod: o resumo genérico de sempre.</span></div></article>
+</div>
+<article class="strip handoff" data-c="buff"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg></div><div class="body"><p class="hd">Prompt direcionado: o que o resumo precisa cobrir</p><ol>
+<li><i class="on"></i><span>Papel, objetivo e onde estou trabalhando</span></li>
+<li><i class="on"></i><span>Ordens da pessoa ainda em vigor</span></li>
+<li><i class="on"></i><span>Regras de segurança e limites, literais</span></li>
+<li><i class="on"></i><span>Decisões tomadas, com a razão</span></li>
+<li><i class="on"></i><span>A situação agora, com números</span></li>
+<li><i class="on"></i><span>Agentes e processos rodando</span></li>
+<li><i class=""></i><span>Ferramentas, comandos e caminhos</span></li>
+<li><i class=""></i><span>Erros e o que ensinaram</span></li>
+<li><i class=""></i><span>A pergunta pendente à pessoa</span></li>
+<li><i class=""></i><span>Os próximos passos, em ordem</span></li>
+</ol></div></article>
+</div>
+<p class="caption"><span class="k"></span><span class="x"></span></p>
+</div></div>
+</div></section>
+
+<section class="sector" aria-labelledby="why"><div class="wrap">
+<div class="head"><h2 id="why">Um resumo genérico não sabe o que esta conversa não pode perder.</h2>
+<p class="lede">Quando a conversa chega ao limite, o Claude Code a troca por um resumo. O better-compact muda quem diz a esse resumo o que guardar: o próprio modelo, lendo a conversa inteira, escreve as instruções da compactação.</p></div>
+<ul class="asks">
+<li><p class="q">O que você mandou?</p><p class="a"><b>As ordens ainda em vigor,</b> como você as deu: preferências, escopo, o que autorizou e o que proibiu. O prompt pede também as regras de segurança e os limites copiados literalmente.</p></li>
+<li><p class="q">O que já foi decidido?</p><p class="a"><b>As decisões tomadas,</b> cada uma com a razão em uma frase, e os erros que apareceram com o que ensinaram.</p></li>
+<li><p class="q">Onde a sessão estava?</p><p class="a"><b>A situação com números:</b> branches, commits, resultados de testes, agentes e processos rodando, comandos e caminhos úteis.</p></li>
+<li><p class="q">O que vem agora?</p><p class="a"><b>A pergunta pendente a você,</b> com as opções e o que já foi respondido, e os próximos passos em ordem.</p></li>
+</ul>
+</div></section>
+
+<section class="sector sheet" aria-labelledby="how"><div class="wrap">
+<div class="head"><h2 id="how">Como ele chega lá: um fork, um prompt, uma compactação.</h2>
+<p class="lede">O mod não resume nada por conta própria. Ele pede ao modelo um prompt sob medida e entrega esse prompt à compactação automática.</p></div>
+<ol class="steps">
+<li><span class="num" aria-hidden="true">1</span>
+<div><h3>O mod percebe que a compactação vem</h3><p>Há dois momentos. No meio do turno, o caminho mais comum, um hook em <code>session.compact</code> pega a compactação automática na hora em que ela dispara. No fim do turno, o mod confere se os tokens passaram do gatilho.</p><p class="dim">Só a conversa principal entra. <code>/compact</code> manual e subagentes ficam intocados.</p></div>
+<div class="fig">
+<div class="strip" data-c="violet"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="body cells"><div><span class="lbl">Meio de turno</span><span class="val">session.compact: auto e precompute</span></div></div></div>
+<div class="strip" data-c="buff"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-clock"/></svg></div><div class="body cells"><div><span class="lbl">Fim de turno</span><span class="val">tokens ≥ limite − margemPct (padrão 4%)</span></div></div></div>
+</div></li>
+<li><span class="num" aria-hidden="true">2</span>
+<div><h3>Um fork escreve o prompt</h3><p>O modelo recebe a conversa inteira, sem ferramentas, e responde só com as instruções da compactação: dez pontos em ordem, no máximo 1.800 palavras, com nomes, números e caminhos exatos.</p><p class="dim">Segredos ficam de fora: o prompt manda dizer só onde eles ficam.</p></div>
+<div class="fig"><pre class="wire prose" tabindex="0"><span class="c">// trecho do pedido que o mod faz ao fork</span>
+Cubra, nesta ordem, só o que existir:
+1. Meu papel e o objetivo da sessão, e onde estou trabalhando (diretório, repositório, branch).
+2. As ordens da pessoa ainda em vigor, como ela as deu (preferências, escopo, o que autorizou e o que proibiu).
+3. Regras de segurança e limites, copiados literalmente.
+<span class="c">… até o item 10</span>
+Seja direto e específico: nomes, números e caminhos exatos valem mais que descrições gerais.</pre></div></li>
+<li><span class="num" aria-hidden="true">3</span>
+<div><h3>A compactação usa esse prompt</h3><p>No meio do turno, o hook segue com o prompt como instrução da compactação que já estava em curso. No fim do turno, o próprio mod chama a compactação com ele. Se você começar outro turno antes, ele desiste.</p><p class="dim">O fork custa uma chamada a mais: a conversa lida do cache e de 1 a 3 mil tokens de saída.</p></div>
+<div class="fig"><div class="strip handoff" data-c="buff"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-check"/></svg></div><div class="body cells"><div><span class="lbl">Instrução da compactação</span><span class="val">o prompt que o modelo acabou de escrever</span></div></div></div><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><div class="strip" data-c="paper"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg></div><div class="body cells"><div><span class="lbl">Depois</span><span class="val">a conversa continua a partir do resumo</span></div></div></div></div></li>
+<li><span class="num" aria-hidden="true">4</span>
+<div><h3>Se o fork falhar, vale a compactação normal</h3><p>Fork sem resposta, vazio, com erro ou acima do teto de 180 segundos vira compactação normal. No fim de turno, depois de uma falha o mod não repete até acontecer uma compactação ou os tokens crescerem 5% do limite.</p><p class="dim">O limite e o estado do autocompact vêm do Claude Code. Sem limite, o mod não faz nada.</p></div>
+<div class="fig"><div class="strip" data-c="pink"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-x"/></svg></div><div class="body cells"><div><span class="lbl">Fork</span><span class="val">sem resposta · vazio · erro · mais de 180 s</span></div></div></div><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><div class="strip" data-c="paper"><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-skip"/></svg></div><div class="body cells"><div><span class="lbl">Resultado</span><span class="val">compactação normal</span></div></div></div></div></li>
+</ol>
+</div></section>
+
+<section class="sector" aria-labelledby="use"><div class="wrap">
+<div class="head"><h2 id="use">Um comando para ver o que aconteceu.</h2>
+<p class="lede"><code>/better-compact</code> liga, desliga e mostra a última compactação, para você conferir se o prompt foi usado e quanto custou.</p></div>
+<table class="ledger"><caption>/better-compact</caption>
+<thead><tr><th>Argumento</th><th>O que faz</th></tr></thead><tbody>
+<tr><td>on · off</td><td>Liga ou desliga o mod. Vale para a sessão.</td></tr>
+<tr><td>status</td><td>Mostra limite, gatilho, tokens e a última compactação: caminho, se usou o prompt, tokens, duração, custo do fork e falha. É o padrão, sem argumento.</td></tr>
+<tr><td>prompt</td><td>Mostra o último prompt usado.</td></tr>
+</tbody></table>
+<table class="ledger"><caption>Opções, em <code>pluginConfigs</code> (só em escopo de usuário)</caption>
+<thead><tr><th>Opção</th><th>Padrão</th><th>O que faz</th></tr></thead><tbody>
+<tr><td>margemPct</td><td data-l="Padrão"><code>4</code></td><td>Gatilho do fim de turno: limite de autocompact menos esta porcentagem dele.</td></tr>
+<tr><td>tetoForkSeg</td><td data-l="Padrão"><code>180</code></td><td>Tempo máximo, em segundos, para o modelo escrever o prompt.</td></tr>
+<tr><td>modoPrecompute</td><td data-l="Padrão"><code>instructions</code></td><td><code>instructions</code> repassa ao <code>auto</code> o prompt do precompute, o que na pior hipótese custa um resumo. <code>puro</code> deixa o <code>auto</code> sem instruções.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="sector" aria-labelledby="limits"><div class="wrap">
+<div class="head"><h2 id="limits">O que ele custa e o que ainda não provou.</h2>
+<p class="lede">Estes são os limites conhecidos, como estão no README.</p></div>
+<div class="points">
+<div><h3>Você espera o fork</h3><p>Em Haiku e Opus o fork levou de 9 a 16 segundos no meio do turno, durante os quais a pessoa espera.</p></div>
+<div><h3>Quase tudo cai no meio do turno</h3><p>Com a margem padrão de 4%, a faixa do gatilho de fim de turno é estreita: um turno que cresce mais do que isso compacta no meio.</p></div>
+<div><h3>precompute para auto, sem prova prática</h3><p>O motor não emitiu <code>precompute</code> em janela de 100 mil, nem em Haiku nem em Opus. Essa lógica está coberta só por testes unitários.</p></div>
+<div><h3>Aparece como manual</h3><p>No transcript, a compactação do mod aparece como <code>manual</code>. O caminho real fica no <code>status</code>.</p></div>
+<div><h3>Sempre em português</h3><p>O prompt da compactação e as mensagens do mod são em português do Brasil.</p></div>
+<div><h3>Uma versão conferida</h3><p>Testado com o Claude Code 2.1.352. Versões anteriores não foram conferidas na prática.</p></div>
+</div>
+</div></section>
+
+<section class="close" aria-labelledby="get"><div class="wrap">
+<h2 id="get">Instale antes da próxima compactação.</h2>
+<div class="cmd"><pre id="install2" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install better-compact@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>better-compact@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install2" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+<p class="req">Para instalar só num projeto, rode o <code>install</code> dentro da pasta dele com <code>--scope local</code>. Quem usa o mod antigo, <code>compactar-com-prompt@mods-locais</code>, deve desinstalá-lo antes, no mesmo escopo: com os dois ligados, ambos agem na mesma compactação.</p>
+<p class="links"><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/better-compact#readme"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>README</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/better-compact/CHANGELOG.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Changelog</a><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/better-compact"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Código</a></p>
+<p class="req">Licença MIT.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Mods do Claude Code por Fabio Barbieri. Independente da Anthropic.</span><a href="https://github.com/fabiopbarbieri/claude-plugins">Código no GitHub</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

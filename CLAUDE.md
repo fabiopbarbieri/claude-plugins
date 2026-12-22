@@ -22,6 +22,14 @@ python3 -I scripts/check-marketplace.py
 (cd plugins/test-progress && python3 -B -m unittest discover -s tests/release -p 'test_*.py')
 ```
 
+## Site
+
+`docs/` is the GitHub Pages site, served from `main:/docs` with no build step: an index and one page per plugin, static HTML sharing `docs/assets/site.css` and `site.js`.
+
+- Each page restates its plugin's README, which stays the source of truth. A README change to behaviour, options, install commands or versions goes to that plugin's page in the same pull request, as its own commit: a commit that touches only `docs/` bumps no plugin.
+- `docs/assets/img/` holds copies of the plugins' pictures, because Pages cannot reach `plugins/`. Copy them again when the originals are redrawn.
+- Links inside `docs/` are relative: the site is served under `/claude-plugins/`.
+
 ## CI
 
 - `repository.yml` and `test-progress-quality.yml` run on every pull request because their checks are required (`Marketplace`, `Secrets (tree and history)` and the two `Collector`). Never give them a `paths` filter: a filtered required check stays pending forever.

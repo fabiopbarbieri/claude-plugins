@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agents-progress: veja seus subagentes trabalhando</title>
+<meta name="description" content="Mod do Claude Code: uma faixa de progresso acima do prompt e um painel ao vivo de cada subagente, com modelo, esforço, progresso da tarefa, contexto, custo estimado e tempo.">
+<meta property="og:title" content="agents-progress: veja seus subagentes trabalhando">
+<meta property="og:description" content="Mod do Claude Code: uma faixa de progresso acima do prompt e um painel ao vivo de cada subagente, com modelo, esforço, progresso da tarefa, contexto, custo estimado e tempo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131816'/%3E%3Crect x='5' y='7' width='22' height='5' fill='%23f0906a'/%3E%3Crect x='5' y='14' width='22' height='5' fill='%23c5b4f4'/%3E%3Crect x='5' y='21' width='22' height='5' fill='%23a2d9ad'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root { --page: var(--coral); }</style>
+</head>
+<body>
+<!-- Direction contract: see the opening comment of ../index.html -->
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.6-5.4M19 4v4.5h-4.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M5 15V5h10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 13v4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.100a3 3 0 0 1 .8 2.100c0 3.1-1.9 3.8-3.6 4 .3.3.600.8.600 1.500v2.200c0 .2.1.500.6.400A8 8 0 0 0 8 .2z"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+<a class="designator" href="../" aria-label="fabio-claude-plugins: Todos os plugins"><i></i><span>fabio-claude-plugins</span></a>
+<nav aria-label="Plugins"><a href="../agents-progress/" aria-current="page">agents-progress</a><a href="../better-compact/">better-compact</a><a href="../test-progress/">test-progress</a><a href="https://github.com/fabiopbarbieri/claude-plugins" aria-label="GitHub"><svg class="i solid" aria-hidden="true"><use href="#i-github"/></svg></a></nav>
+</div></header>
+<main id="main">
+<div class="masthead">
+<div class="tab"><span>agents-progress</span></div>
+<div class="lead"><h1>Veja seus subagentes trabalhando.</h1>
+<p class="sub">Mod do Claude Code. Uma faixa de progresso acima do prompt e um painel ao vivo de cada subagente, com modelo, esforço, progresso da tarefa, contexto, custo estimado e tempo.</p></div>
+<dl class="boxes">
+<div><dt>Mod</dt><dd><img src="../assets/img/agents-progress-icon.png" width="64" height="64" alt="Ícone do agents-progress: um caranguejo em pixel acima de uma barra de progresso"></dd></div>
+<div><dt>Requer</dt><dd>Claude Code 2.1.337+</dd></div>
+<div><dt>Superfícies</dt><dd>Terminal · app desktop</dd></div>
+<div><dt>Idiomas</dt><dd>EN · PT · RU</dd></div>
+</dl>
+<div class="cmd"><pre id="install" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install agents-progress@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>agents-progress@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+</div>
+
+<section class="sector first" aria-labelledby="live"><div class="wrap">
+<div class="head"><h2 id="live">Um trabalho delegado, do início ao fim.</h2>
+<p class="lede">Um fluxo de exemplo reproduzido por esta página: o plano, os passos de cada subagente e os resultados que o Claude aceita. No Claude Code, os mesmos três reportes desenham a faixa e o painel.</p></div>
+<div class="stack"><div class="board" data-sim="agents">
+<div class="board-head"><div class="tools"><button class="btn quiet" type="button" data-act="toggle" data-pause="Pausar" data-play="Continuar" data-step="Próximo passo"><svg class="i " aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button><button class="btn quiet" type="button" data-act="replay"><svg class="i " aria-hidden="true"><use href="#i-retry"/></svg><span>Repetir</span></button></div></div>
+<div class="stage"><noscript><p class="note">A reprodução precisa de JavaScript. As capturas abaixo mostram o mesmo fluxo.</p></noscript></div>
+<p class="caption"><span class="k"></span><span class="x"></span></p>
+</div></div>
+</div></section>
+
+<section class="sector" aria-labelledby="why"><div class="wrap">
+<div class="head"><h2 id="why">O trabalho delegado acontece fora de vista.</h2>
+<p class="lede">Quando o Claude passa um trabalho para subagentes, cada um roda no próprio contexto, no próprio modelo e com a própria conta. O mod existe para pôr tudo isso onde você já está olhando: acima do prompt e ao lado do chat.</p></div>
+<ul class="asks">
+<li><p class="q">Em que ponto está?</p><p class="a"><b>Uma barra de passos por execução.</b> Cada subagente reporta os próprios passos, e a faixa conta as tarefas que o Claude aceitou sobre as planejadas.</p></li>
+<li><p class="q">Qual modelo está nisso?</p><p class="a"><b>Modelo, esforço e uma cor por tier.</b> Fable, Opus, Sonnet ou Haiku: dá para ler a equipe inteira de relance.</p></li>
+<li><p class="q">Quão cheio está o contexto?</p><p class="a"><b>Fatia de contexto e tokens,</b> ao vivo em cada execução, para você ver uma enchendo antes de ela acabar.</p></li>
+<li><p class="q">Quanto está custando?</p><p class="a"><b>Custo estimado e tempo</b> por execução, com os totais da sessão no cabeçalho do painel.</p></li>
+</ul>
+</div></section>
+
+<section class="sector sheet" aria-labelledby="how"><div class="wrap">
+<div class="head"><h2 id="how">Como ele chega lá: duas ferramentas e um parágrafo.</h2>
+<p class="lede">O mod não adivinha o progresso pela saída. O Claude e os subagentes reportam, por duas ferramentas pequenas que o mod registra em toda sessão.</p></div>
+<ol class="steps">
+<li><span class="num" aria-hidden="true">1</span>
+<div><h3>O Claude reporta o plano</h3><p>Antes de delegar, o Claude carrega a skill do mod e chama a ferramenta <code>progress</code> com um título, a fase e as tarefas. A faixa aparece acima do prompt.</p><p class="dim">O título de cada tarefa é reaproveitado, palavra por palavra, como a descrição do Agent. É por essa correspondência que o painel liga uma execução à tarefa planejada.</p></div>
+<div class="fig"><pre class="wire" tabindex="0"><span class="c">// a sessão que delega</span>
+<b>progress</b> { title: "Entregar a exportação CSV", phase: "delegate", total: 5,
+  tasks: [
+    { title: "Mapear os caminhos da exportação", tier: "light" },
+    { title: "Projetar o escritor de CSV",       tier: "careful" },
+    <span class="c">… mais três</span>
+  ] }</pre><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><div class="strip band" data-c="violet"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="body cells"><div><span class="lbl">Fluxo</span><span class="val">Entregar a exportação CSV</span></div><div><span class="lbl">Aceitas</span><span class="boxes-row"><i></i><i></i><i></i><i></i><i></i></span></div><div><span class="lbl">Tarefas</span><span class="val">0/5</span></div><div><span class="lbl">Concluído</span><span class="val">0%</span></div><div><span class="lbl">Equipe</span><span class="val">×5</span></div></div></div></div></li>
+<li><span class="num" aria-hidden="true">2</span>
+<div><h3>Todo subagente recebe o pedido de reportar os passos</h3><p>O mod acrescenta um parágrafo curto ao prompt de cada subagente, pedindo que ele reporte os próprios passos pela ferramenta <code>step</code>: quantos planejou, quantos concluiu e uma nota. A barra da execução enche conforme ele avança.</p><p class="dim">Cada reporte é mais uma requisição ao modelo no subagente. A opção <code>stepBrief</code> limita ou desliga o pedido.</p></div>
+<div class="fig"><pre class="wire prose" tabindex="0"><span class="c">// acrescentado ao prompt do subagente, em inglês</span>
+Report your progress with mcp__agents-progress__step: right after reading this brief, call it with total (your plan in 3 to 8 steps) and done: 0; call it again with the new done and a short note as each step finishes.
+
+<span class="c">// o subagente, um pouco depois</span>
+<b>step</b> { done: 2, total: 5, note: "lendo as checagens de tamanho" }</pre><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><article class="strip run" data-c="coral" data-state="running"><div class="tab">3</div><div class="body"><div class="t"><span>Auditar os limites de upload</span><svg class="i st solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="m soft">Opus 5.5 xhigh</div><div class="s"><span class="boxes-row"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="pc">40% · 2/5</span><span class="nt soft">lendo as checagens de tamanho</span></div><div class="f soft">ctx 19% · 190k · ≈$0.35 · 2:20</div></div></article></div></li>
+<li><span class="num" aria-hidden="true">3</span>
+<div><h3>O Claude reporta o que aceita</h3><p>A cada resultado que o Claude aceita, ele reporta, e a faixa conta. Quando o fluxo é reportado como concluído, a faixa sai de cena 10 segundos depois.</p><p class="dim">Uma tarefa conta quando o Claude aceitou o resultado, não quando o subagente para.</p></div>
+<div class="fig"><pre class="wire" tabindex="0"><b>progress</b> { done: 2 }
+<span class="c">… e uma vez no fim</span>
+<b>progress</b> { done: 5, finished: true }</pre><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><div class="strip band" data-c="violet"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="body cells"><div><span class="lbl">Fluxo</span><span class="val">Entregar a exportação CSV</span></div><div><span class="lbl">Aceitas</span><span class="boxes-row"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div><span class="lbl">Tarefas</span><span class="val">2/5</span></div><div><span class="lbl">Concluído</span><span class="val">40%</span></div><div><span class="lbl">Equipe</span><span class="val">×5</span></div></div></div></div></li>
+</ol>
+<p class="note">Execuções que nunca chamam <code>step</code>, ou trabalho que ninguém planejou, aparecem mesmo assim no painel: modelo, ocupação do contexto (em cinza), tokens, custo e tempo vêm do próprio engine.</p>
+</div></section>
+
+<section class="sector" aria-labelledby="real"><div class="wrap">
+<div class="head"><h2 id="real">No terminal e no app desktop.</h2>
+<p class="lede">As mesmas linhas, desenhadas como texto no terminal e como imagens no app desktop do Claude, onde cada execução veste um caranguejo em pixel com a fantasia do tier.</p></div>
+<div class="stack">
+<figure class="shot"><div class="pan" tabindex="0" role="group" aria-label="Captura do terminal, com rolagem" data-pan="end"><img src="../assets/img/agents-progress-terminal.png" width="2539" height="1528" loading="lazy" alt="Uma sessão no terminal: o painel de agentes encaixado à direita lista dois subagentes em execução, dois concluídos e um planejado, cada um com modelo, esforço, barra de passos, fatia de contexto, tokens, custo e tempo; a faixa acima do prompt mostra Ship the CSV export, Tasks 2/5, 40%"></div></figure>
+<figure class="shot"><div class="pan" tabindex="0" role="group" aria-label="Captura do app desktop, com rolagem" data-pan="end"><img src="../assets/img/agents-progress-desktop-dark.png" width="2745" height="1290" loading="lazy" alt="Uma ilustração do app desktop do Claude: o painel de agentes à direita, com um caranguejo em pixel por execução e blocos de custo, tokens e tempo, e a faixa de progresso acima do campo de resposta"></div></figure>
+</div>
+<p class="note">As imagens estão em inglês. Com a opção <code>language</code> em <code>pt</code>, ou o Claude Code em português, o painel e a faixa aparecem em português.</p>
+</div></section>
+
+<section class="sector" aria-labelledby="tiers"><div class="wrap">
+<div class="head"><h2 id="tiers">Uma cor por tier.</h2>
+<p class="lede">O tier de uma execução escolhe a cor e, no app desktop, o caranguejo. Um tipo de agente com o nome de um tier prevalece; senão, o modelo decide.</p></div>
+<div class="legend">
+<div class="strip" data-c="violet"><div class="tab">fable</div><div class="body cells"><div><span class="lbl">Modelo</span><span class="val">Fable</span></div><div><span class="lbl">Quando</span><span class="val" style="font-weight:400">Qualquer esforço</span></div><div><span class="lbl">Cor</span><span class="val">Violeta</span></div></div></div>
+<div class="strip" data-c="coral"><div class="tab">heavy</div><div class="body cells"><div><span class="lbl">Modelo</span><span class="val">Opus</span></div><div><span class="lbl">Quando</span><span class="val" style="font-weight:400">Em esforço xhigh ou max</span></div><div><span class="lbl">Cor</span><span class="val">Laranja</span></div></div></div>
+<div class="strip" data-c="buff"><div class="tab">careful</div><div class="body cells"><div><span class="lbl">Modelo</span><span class="val">Opus</span></div><div><span class="lbl">Quando</span><span class="val" style="font-weight:400">Abaixo de xhigh</span></div><div><span class="lbl">Cor</span><span class="val">Âmbar</span></div></div></div>
+<div class="strip" data-c="blue"><div class="tab">medium</div><div class="body cells"><div><span class="lbl">Modelo</span><span class="val">Sonnet</span></div><div><span class="lbl">Quando</span><span class="val" style="font-weight:400">Qualquer esforço</span></div><div><span class="lbl">Cor</span><span class="val">Azul</span></div></div></div>
+<div class="strip" data-c="green"><div class="tab">light</div><div class="body cells"><div><span class="lbl">Modelo</span><span class="val">Haiku</span></div><div><span class="lbl">Quando</span><span class="val" style="font-weight:400">Qualquer esforço</span></div><div><span class="lbl">Cor</span><span class="val">Verde</span></div></div></div>
+</div></div></section>
+
+<section class="sector" aria-labelledby="pane"><div class="wrap">
+<div class="head"><h2 id="pane">Um painel que você pode deixar quieto.</h2>
+<p class="lede"><code>/agents-info</code> abre e fecha o painel, até no meio de um turno. Ele também abre sozinho quando um subagente começa, uma vez por período de atividade ou por fluxo reportado, então fechá-lo vale até lá.</p></div>
+<div class="points">
+<div><h3>Execuções de workflow se juntam</h3><p>Uma execução da ferramenta Workflow é uma linha com o nome do workflow, e a barra mostra os agentes que responderam sobre os iniciados. Abra a linha para ver cada agente. A faixa conta a execução uma vez.</p></div>
+<div><h3>Execuções aninhadas ficam recuadas</h3><p>Uma execução que outro subagente iniciou fica logo abaixo dele, recuada.</p></div>
+<div><h3>Transcrições a um toque</h3><p>No terminal, pressionar o título de uma execução põe a transcrição dela na vista principal; pressionar de novo traz a conversa principal de volta.</p></div>
+<div><h3>Tela cheia quando você quiser</h3><p>No modo tela cheia do terminal, <code>/agents-info full</code> abre o painel no terminal inteiro, com barra mais larga e uma prévia curta da resposta das execuções concluídas.</p></div>
+<div><h3>Espera e ociosidade são sinalizadas</h3><p>Subagentes em execução que aguardam aprovação ou estão ociosos ficam marcados, para uma execução parada não parecer ocupada.</p></div>
+<div><h3>O custo é uma estimativa</h3><p>Quando o engine informa o custo de um agente, o painel usa esse valor; senão, estima pelas contagens de tokens e por uma tabela de preços. Não é uma fatura.</p></div>
+</div>
+<table class="ledger"><caption>Teclas, com o painel em foco</caption>
+<thead><tr><th>Tecla</th><th>Faz</th><th>Onde</th></tr></thead><tbody>
+<tr><td><kbd>c</kbd></td><td>Recolhe ou expande o painel</td><td data-l="Onde">Terminal e desktop</td></tr>
+<tr><td><kbd>f</kbd></td><td>Dobra ou desdobra as execuções concluídas</td><td data-l="Onde">Terminal e desktop</td></tr>
+<tr><td><kbd>e</kbd></td><td>Abre ou fecha as concluídas mais antigas</td><td data-l="Onde">Terminal e desktop</td></tr>
+<tr><td><kbd>s</kbd></td><td>Vista simples: cada execução só com nome e barra</td><td data-l="Onde">Terminal</td></tr>
+<tr><td><kbd>m</kbd></td><td>Volta à conversa principal</td><td data-l="Onde">Terminal</td></tr>
+<tr><td><kbd>y</kbd></td><td>Copia um resumo em texto das execuções</td><td data-l="Onde">Terminal</td></tr>
+<tr><td><kbd>?</kbd></td><td>Lista estas teclas</td><td data-l="Onde">Terminal</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Fecha o painel</td><td data-l="Onde">Terminal e desktop</td></tr>
+</tbody></table>
+<table class="ledger"><caption>Opções, em <code>/config</code></caption>
+<thead><tr><th>Opção</th><th>Valores</th><th>Padrão</th><th>O que faz</th></tr></thead><tbody>
+<tr><td>language</td><td data-l="Valores"><code>auto</code> <code>en</code> <code>pt</code> <code>ru</code></td><td data-l="Padrão"><code>auto</code></td><td>O idioma do painel. <code>auto</code> segue o idioma do Claude Code, depois o locale do sistema.</td></tr>
+<tr><td>stepBrief</td><td data-l="Valores"><code>on</code> <code>agents</code> <code>off</code></td><td data-l="Padrão"><code>on</code></td><td><code>on</code> pede a todo subagente que reporte os passos, inclusive os agentes de um workflow. <code>agents</code> pede só aos que a ferramenta Agent inicia. <code>off</code> deixa todo prompt como escrito.</td></tr>
+<tr><td>heavyEffort</td><td data-l="Valores"><code>on</code> <code>off</code></td><td data-l="Padrão"><code>off</code></td><td><code>on</code> roda em esforço xhigh os subagentes de tarefas planejadas como <code>heavy</code>, o que gasta mais tokens por requisição.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="close" aria-labelledby="get"><div class="wrap">
+<h2 id="get">Ponha a equipe na tela.</h2>
+<div class="cmd"><pre id="install2" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install agents-progress@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>agents-progress@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install2" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+<p class="req">Claude Code 2.1.337 ou posterior. O app desktop não tem o comando <code>/plugin</code>: instale pelo terminal, e o mod carrega também nas sessões locais do app. As opções são opcionais.</p>
+<p class="links"><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/agents-progress/README.pt-BR.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>README</a><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/agents-progress#readme"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>README em inglês</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/agents-progress/CHANGELOG.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Changelog</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/agents-progress/README.pt-BR.md#migrar-do-repositório-antigo"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Vindo do repositório antigo</a><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/agents-progress"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Código</a></p>
+<p class="req">MIT. Deriva do savvy-progress, de johnnyvizz.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Mods do Claude Code por Fabio Barbieri. Independente da Anthropic.</span><a href="https://github.com/fabiopbarbieri/claude-plugins">Código no GitHub</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
