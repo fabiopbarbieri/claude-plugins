@@ -15,7 +15,7 @@
       "type": "number",
       "title": "Margem antes do limite (%)",
       "description": "Gatilho do fim de turno = limite de autocompact menos esta porcentagem dele.",
-      "default": 1
+      "default": 4
     },
     "tetoForkSeg": {
       "type": "number",

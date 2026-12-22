@@ -19,7 +19,8 @@ test('on, off e status valem para a sessão', async ($, on) => {
 
   const status = await $.command.run({ command: 'better-compact', args: 'status' } as never)
   expect(status.text).toContain('ligado')
-  expect(status.text).toContain('99000')
+  expect(status.text).toContain('margem 4%')
+  expect(status.text).toContain('96000')
 
   const off = await $.command.run({ command: 'better-compact', args: 'off' } as never)
   expect(off.text).toContain('desligado')
