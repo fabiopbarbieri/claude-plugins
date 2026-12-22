@@ -28,9 +28,9 @@ export const TIER_MODEL: Record<string, string> = {
 export const PRICES: readonly [RegExp, readonly [number, number, number, number]][] = [
   [/fable-5-2/, [8, 40, 0.2, 10]],
   [/fable|mythos/, [10, 50, 0.25, 12.5]],
-  [/opus-5-5/, [4, 20, 0.2, 5]],
+  [/opus-5-[56]/, [4, 20, 0.2, 5]],
   [/opus/, [5, 25, 0.5, 6.25]],
-  [/sonnet-5-5/, [2, 10, 0.1, 2.5]],
+  [/sonnet-5-[56]/, [2, 10, 0.1, 2.5]],
   [/sonnet/, [2, 10, 0.2, 2.5]],
   [/haiku-5/, [0.1, 0.5, 0.01, 0.125]],
   [/haiku/, [1, 5, 0.1, 1.25]],

@@ -275,6 +275,40 @@ test('Haiku 5.5 uses 1M context window and $0.10/$0.50 fallback pricing; termina
   await band.unmount()
 })
 
+for (const [model, name, cost] of [
+  // 0.1M input, 0.1M output, 0.5M cache read and 0.1M cache write at each model's own prices
+  ['claude-opus-5-6', 'Opus 5.6', '3.00'],
+  ['claude-sonnet-5-6', 'Sonnet 5.6', '1.50'],
+] as const) {
+  test(`${name} has its own fallback pricing, cache reads included`, async ($, on) => {
+    mock.clock(on, { now: 1000 })
+    engine(on, { 'task 1': model })
+    on('turn.step', async function* () {
+      return {
+        turnId: 't',
+        index: 0,
+        answer: '',
+        toolUses: [],
+        stopReason: 'end_turn',
+        usage: { model, input_tokens: 100_000, output_tokens: 100_000, cache_read_input_tokens: 500_000, cache_creation_input_tokens: 100_000 },
+      } as never
+    })
+    await $.agent.spawn(spawn('1') as never)
+    for await (const _ of ($.turn as { step: (e: unknown) => AsyncIterable<unknown> }).step({
+      turnId: 't',
+      index: 0,
+      model,
+      messageCount: 1,
+      agentId: 'a-task 1',
+    }));
+
+    const pane = await $.ui.mount({ plugin: 'agents-progress', surface: 'terminal', ...PANE })
+    const row = await pane.find({ type: 'Text', text: /^ {2}\d+% · 800k · ≈\$/ })
+    expect(JSON.stringify(row)).toContain(`≈$${cost}`)
+    await pane.unmount()
+  })
+}
+
 test('language auto detects Russian from settings and env', { options: { language: 'auto' } }, async ($, on) => {
   mock.clock(on, { now: 1000 })
   engine(on)

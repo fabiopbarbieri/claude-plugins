@@ -170,7 +170,7 @@ Set them in `/config`.
 
 ## Good to know
 
-- **Cost is an estimate.** When the engine reports an agent's `/cost` ledger or context window via `$.agent.list()`, the pane uses those figures; otherwise it falls back to token counts and the `PRICES` table in `hooks/model.ts` (including Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with 1M context), not a bill.
+- **Cost is an estimate.** When the engine reports an agent's `/cost` ledger or context window via `$.agent.list()`, the pane uses those figures; otherwise it falls back to token counts and the `PRICES` table in `hooks/model.ts` (including Fable 5.2, Opus 5.5, Opus 5.6, Sonnet 5.5, Sonnet 5.6 and Haiku 5.5 with 1M context), not a bill.
 - **Claude Code's own progress summaries are not used.** The band and the pane draw from the mod's own tools and each run's token counts. To spare the requests that write those summaries, set `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1`.
 - **Code Mode works.** In [Code Mode](https://code.claude.com/docs/en/code-mode), where Claude writes JavaScript that calls its tools, the band and the pane follow the calls the code makes. An Agent call made from code comes back at once with the run in the background, so the skill reports the plan from the code and closes the flow only after the runs have finished.
 
