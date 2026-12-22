@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test-progress: seus testes, ao vivo, no Claude Code</title>
+<meta name="description" content="Mod do Claude Code: roda suas suítes de teste em segundo plano e mostra o progresso por módulo. JUnit, Karma, Playwright, pytest, RSpec e Rails.">
+<meta property="og:title" content="test-progress: seus testes, ao vivo, no Claude Code">
+<meta property="og:description" content="Mod do Claude Code: roda suas suítes de teste em segundo plano e mostra o progresso por módulo. JUnit, Karma, Playwright, pytest, RSpec e Rails.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131816'/%3E%3Crect x='5' y='7' width='22' height='5' fill='%23f0906a'/%3E%3Crect x='5' y='14' width='22' height='5' fill='%23c5b4f4'/%3E%3Crect x='5' y='21' width='22' height='5' fill='%23a2d9ad'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root { --page: var(--green); }</style>
+</head>
+<body>
+<!-- Contrato de direção: veja o comentário de abertura de ../index.html -->
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.6-5.4M19 4v4.5h-4.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M5 15V5h10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 13v4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.100a3 3 0 0 1 .8 2.100c0 3.1-1.9 3.8-3.6 4 .3.3.600.8.600 1.500v2.200c0 .2.1.500.6.400A8 8 0 0 0 8 .2z"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+<a class="designator" href="../" aria-label="fabio-claude-plugins: Todos os plugins"><i></i><span>fabio-claude-plugins</span></a>
+<nav aria-label="Plugins"><a href="../agents-progress/">agents-progress</a><a href="../better-compact/">better-compact</a><a href="../test-progress/" aria-current="page">test-progress</a><a href="https://github.com/fabiopbarbieri/claude-plugins" aria-label="GitHub"><svg class="i solid" aria-hidden="true"><use href="#i-github"/></svg></a></nav>
+</div></header>
+<main id="main">
+<div class="masthead">
+<div class="tab"><span>test-progress</span></div>
+<div class="lead"><h1>Seus testes, ao vivo, no Claude Code.</h1>
+<p class="sub">Mod do Claude Code. Suas suítes rodam em segundo plano e um painel mostra cada módulo enquanto ele roda: barra, percentual, o que passou, o que falhou e o tempo.</p></div>
+<dl class="boxes">
+<div><dt>Mod</dt><dd><img class="wide" src="../assets/img/test-progress-logo.png" width="1450" height="360" alt="Test Progress: seus testes, ao vivo, no Claude Code"></dd></div>
+<div><dt>Requer</dt><dd>Claude Code 2.1.296+</dd></div>
+<div><dt>Coletor</dt><dd>Node 14+</dd></div>
+<div><dt>Sistemas</dt><dd>Linux · WSL · Windows</dd></div>
+</dl>
+<div class="cmd"><pre id="install" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install test-progress@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>test-progress@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+</div>
+
+<section class="sector first" aria-labelledby="live"><div class="wrap">
+<div class="head"><h2 id="live">Sete módulos, um painel.</h2>
+<p class="lede">Primeiro, o que os adaptadores escrevem na saída de cada runner. Depois, o que o painel faz com isso. Os botões funcionam.</p></div>
+<div class="stack"><div class="board" data-sim="tests">
+<div class="board-head"><div class="tools"><span class="tally" aria-label="Módulos com sucesso, com erro e total"></span>
+<button class="btn" type="button" data-act="all"><svg class="i solid" aria-hidden="true"><use href="#i-play"/></svg><span>Todos</span></button>
+<button class="btn" type="button" data-act="failed" disabled><svg class="i " aria-hidden="true"><use href="#i-retry"/></svg><span>Apenas com erro</span></button></div>
+<div class="tools"><button class="btn quiet" type="button" data-act="toggle" data-pause="Pausar" data-play="Continuar" data-step="Próximo passo"><svg class="i " aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button></div></div>
+<div class="pipe"><div class="tape" aria-label="Saída dos runners (stdout)"></div><div class="mods"><noscript><p class="note">A demonstração precisa de JavaScript. A captura mais abaixo mostra o painel real.</p></noscript></div></div>
+<div class="strip toast" data-c="pink" hidden><div class="tab"><svg class="i " aria-hidden="true"><use href="#i-bell"/></svg></div><div class="body"><b>Test Progress</b>Falharam: Aurora · E2E (2 ✗), Lumen · Worker (1 ✗), Ferramentas · Lint (erro)</div></div>
+<p class="caption"><span class="k"></span><span class="x"></span></p>
+</div></div>
+<p class="note">Projetos fictícios e números de exemplo, desenhados por esta página. O painel de verdade está mais abaixo.</p>
+</div></section>
+
+<section class="sector" aria-labelledby="why"><div class="wrap">
+<div class="head"><h2 id="why">Uma suíte longa em segundo plano é uma caixa-preta.</h2>
+<p class="lede">Você pede os testes e segue a conversa. Enquanto eles rodam, o que existe é um log passando em algum lugar. O Test Progress põe cada suíte num painel ao lado do chat e numa linha acima do prompt.</p></div>
+<ul class="asks">
+<li><p class="q">Já acabou?</p><p class="a"><b>Barra, percentual e tempo</b> por módulo, e uma linha acima do prompt com o que está rodando.</p></li>
+<li><p class="q">Quebrou algo?</p><p class="a"><b>Falhas contadas ao vivo.</b> Quando todas as execuções terminam e alguma falhou, o painel abre no log do primeiro módulo com falha, se o terminal tiver 144 colunas, e sai uma notificação pelo canal configurado no Claude Code.</p></li>
+<li><p class="q">E só o que falhou?</p><p class="a"><b>Ações no próprio painel:</b> iniciar, cancelar e reexecutar apenas os módulos com erro. Clicar no nome abre o log com as cores do runner.</p></li>
+<li><p class="q">E ontem, como foi?</p><p class="a"><b>As últimas 50 execuções concluídas</b> de cada módulo ficam guardadas entre sessões. Peça o histórico ao Claude: ele responde com as séries de passaram, falharam e ignorados.</p></li>
+</ul>
+</div></section>
+
+<section class="sector sheet" aria-labelledby="how"><div class="wrap">
+<div class="head"><h2 id="how">Como ele chega lá: uma linha de texto por evento.</h2>
+<p class="lede">O plugin não instala runners, browsers nem runtimes. Cada suíte continua sendo a sua; um adaptador pequeno, que você acrescenta ao projeto, conta os testes e avisa.</p></div>
+<ol class="steps">
+<li><span class="num" aria-hidden="true">1</span>
+<div><h3>Você cadastra as suítes</h3><p>O cadastro fica em <code>.claude/test-progress.json</code>, no diretório em que você abriu a sessão. Cada módulo tem rótulo, comando, pasta, adaptador e runtime.</p><p class="dim">O jeito mais simples é pedir ao Claude: a skill <code>test-progress:configure</code> cadastra as suítes do projeto.</p></div>
+<div class="fig"><pre class="wire" tabindex="0">{
+  "schemaVersion": 1,
+  "modules": {
+    "api": {
+      "label": "API",
+      <b>"command"</b>: ["./mvnw", "test"],
+      "cwd": ".",
+      <b>"adapter"</b>: "maven",
+      "runtime": "inherit"
+    }
+  }
+}</pre></div></li>
+<li><span class="num" aria-hidden="true">2</span>
+<div><h3>O coletor roda o comando em segundo plano</h3><p>Um processo Node inicia o runner do seu projeto como ele é e lê a saída dele. O comando é argv, um item por argumento, sem shell.</p><p class="dim">Fechar o painel, recarregar ou desinstalar não para o que está rodando: encerre os jobs antes de trocar a instalação.</p></div>
+<div class="fig"><div class="strip" data-c="paper"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-play"/></svg></div><div class="body cells"><div><span class="lbl">Comando</span><span class="val">./mvnw test</span></div><div><span class="lbl">Coletor lê</span><span class="val">stdout e stderr</span></div></div></div></div></li>
+<li><span class="num" aria-hidden="true">3</span>
+<div><h3>O adaptador conta os testes</h3><p>Um reporter ou listener do seu runner, acrescentado ao projeto, escreve na saída um retrato cumulativo a cada evento, numa linha com o prefixo <code>@@TEST_PROGRESS@@</code>: total, resolvidos, passaram, falharam, ignorados.</p><p class="dim">Sem ele, Maven e Karma ainda têm um fallback que lê o log: no Maven o total fica desconhecido durante a execução, e no Karma a precisão depende do formato do log. Um reporter novo que emita o protocolo entra com <code>adapter: "events"</code>, sem mudar o plugin.</p></div>
+<div class="fig"><pre class="wire" tabindex="0" style="white-space:pre-wrap;overflow-wrap:anywhere"><b>@@TEST_PROGRESS@@</b>{"scope":"origem:identificador","total":12,"resolved":4,"passed":3,"failed":1,"skipped":0,"final":false,"totalStable":false,"phase":"executing"}</pre></div></li>
+<li><span class="num" aria-hidden="true">4</span>
+<div><h3>O painel soma e desenha</h3><p>O coletor troca o retrato anterior do mesmo <code>scope</code> e soma os scopes distintos. Daí saem a barra, o percentual, os contadores e o resumo acima do prompt.</p><p class="dim">O percentual é testes resolvidos sobre o total conhecido. <code>~</code> indica total parcial, que ainda pode crescer.</p></div>
+<div class="fig"><article class="strip mod" data-c="buff" data-state="running"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-stop"/></svg></div><div class="body cells"><div class="name">Módulo<small class="soft">adapter: events</small></div><div class="prog"><div class="scale" style="--v:.33"><b></b></div><span class="pc">33%</span></div><div class="cnt"><span><svg class="i " aria-hidden="true"><use href="#i-check"/></svg>3</span><span><b><svg class="i " aria-hidden="true"><use href="#i-x"/></svg>1</b></span></div><div class="tm soft">0:02</div></div></article></div></li>
+</ol>
+<p class="note"><b>100% não comprova sucesso.</b> <code>final</code> fecha um scope sem declarar que a execução passou: confira estado, falhas e código de saída. O status final do comando continua sendo do runner.</p>
+</div></section>
+
+<section class="sector" aria-labelledby="runners"><div class="wrap">
+<div class="head"><h2 id="runners">Um painel para todas as suítes.</h2>
+<p class="lede">Cada integração é opcional e cada app mantém seu runner, ambiente e dependências. Sem adaptador, um módulo ainda aparece, pelo código de saída do comando.</p></div>
+<ul class="runners">
+<li>JUnit 5<small>Maven</small></li><li>Karma<small>Angular</small></li><li>Playwright Test</li><li>pytest<small>e unittest</small></li><li>RSpec</li><li>Rails<small>Minitest</small></li><li>Qualquer comando<small>pelo código de saída</small></li>
+</ul>
+<p class="note">pytest roda serial: execução distribuída com pytest-xdist é recusada antes dos testes.</p>
+<div class="stack"><figure class="shot flat"><div class="pan" tabindex="0" role="group" aria-label="Captura do painel, rolável"><img src="../assets/img/test-progress-panel.png" width="1668" height="585" loading="lazy" alt="Painel do Test Progress no terminal com sete módulos de projetos fictícios: três com sucesso, dois com falha e dois rodando, cada um com contadores e tempo"></div><figcaption>O painel no terminal, com sete módulos de projetos fictícios. O topo conta módulos com sucesso, com erro e total.</figcaption></figure></div>
+</div></section>
+
+<section class="sector" aria-labelledby="claude"><div class="wrap">
+<div class="head"><h2 id="claude">O Claude roda os testes pelo painel.</h2>
+<p class="lede">Quando você pede os testes, o Claude os inicia pelo coletor, para a execução aparecer no painel em vez de sumir num comando avulso.</p></div>
+<div class="points">
+<div><h3>Uma ferramenta própria</h3><p><code>mcp__test-progress__tests</code> é registrada em cada sessão. <code>list</code>, <code>status</code>, <code>logs</code> e <code>history</code> não pedem permissão; <code>start</code> e <code>cancel</code> seguem as suas regras.</p></div>
+<div><h3>Duas skills</h3><p><code>configure</code> cadastra suítes e explica erros do painel. <code>run-tests</code> roda pelo coletor onde a ferramenta não alcança, como um subagente em outro diretório.</p></div>
+<div><h3>Histórico que vira gráfico</h3><p>Com pelo menos três execuções de um módulo, o easel do Claude Code desenha a série embaixo da resposta (assinatura claude.ai, macOS ou Linux, com Auto charts ligado). Com menos, o Claude resume os números.</p></div>
+</div>
+<table class="ledger"><caption>Comandos</caption>
+<thead><tr><th>Comando</th><th>Ação</th></tr></thead><tbody>
+<tr><td>/test-progress</td><td>Abre ou fecha o painel, sem iniciar testes</td></tr>
+<tr><td>/test-progress list</td><td>Lista módulos e diagnósticos</td></tr>
+<tr><td>/test-progress start &lt;id&gt;</td><td>Inicia um módulo; <code>start all</code> inicia todos os habilitados</td></tr>
+<tr><td>/test-progress logs &lt;id&gt;</td><td>Mostra o log do módulo</td></tr>
+<tr><td>/test-progress cancel &lt;id&gt;</td><td>Cancela a execução; <code>cancel all</code> cancela todas</td></tr>
+<tr><td>/test-progress help</td><td>Ajuda; <code>paths</code> mostra os caminhos da instalação</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="close" aria-labelledby="get"><div class="wrap">
+<h2 id="get">Ponha suas suítes no painel.</h2>
+<div class="cmd"><pre id="install2" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install test-progress@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>test-progress@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install2" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+<p class="req">Claude Code 2.1.296 ou mais novo e Node 14 ou mais novo para o coletor. Linux e WSL são o caminho principal; Windows nativo tem guia próprio. Depois de instalar, <code>/test-progress help</code> e <code>/test-progress paths</code>.</p>
+<p class="links"><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/test-progress#readme"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>README</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/test-progress/docs/USAGE.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Guia de uso</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/test-progress/adapters/README.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Adaptadores</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/test-progress/docs/COMPATIBILITY.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Compatibilidade</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/test-progress/WINDOWS.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Windows</a><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/test-progress#migrar-do-reposit%C3%B3rio-antigo"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Vindo do repositório antigo</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/test-progress/CHANGELOG.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Changelog</a></p>
+<p class="req">Licença MIT.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Mods do Claude Code por Fabio Barbieri. Independente da Anthropic.</span><a href="https://github.com/fabiopbarbieri/claude-plugins">Código no GitHub</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

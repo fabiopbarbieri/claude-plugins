@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fabio-claude-plugins: three Claude Code mods</title>
+<meta name="description" content="Claude Code mods by Fabio Barbieri: live progress for subagents and test suites, and directed compaction.">
+<meta property="og:title" content="fabio-claude-plugins: three Claude Code mods">
+<meta property="og:description" content="Claude Code mods by Fabio Barbieri: live progress for subagents and test suites, and directed compaction.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131816'/%3E%3Crect x='5' y='7' width='22' height='5' fill='%23f0906a'/%3E%3Crect x='5' y='14' width='22' height='5' fill='%23c5b4f4'/%3E%3Crect x='5' y='21' width='22' height='5' fill='%23a2d9ad'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>:root { --page: var(--buff); }</style>
+</head>
+<body>
+<!--
+THESIS: each mod puts hidden work on a visible strip; the page is a control-room strip board, not a dark hero with feature cards.
+OWN-WORLD: dark enamel console; paper strips in buff, coral, violet, blue, green and pink are the only lit surfaces; ink rules and boxed fields; B612 and B612 Mono (the cockpit face) for the board, JetBrains Mono for what a terminal types or prints; red pen ticks, and Caveat as the pen voice for questions, step numerals and board captions.
+STORY: the visitor sees the work being tracked, learns the problem, reads the mechanism in numbered steps, copies the install command.
+FIRST VIEWPORT: the page title printed on one full-bleed strip with boxed fields, the install command in the strip's last row with Copy, and on each plugin page the live board entering below (on this index, the three plugin strips).
+FORM: flight progress strips, third of seven grounded candidates; seed 9fbc944f.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.6-5.4M19 4v4.5h-4.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M5 15V5h10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 13v4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.100a3 3 0 0 1 .8 2.100c0 3.1-1.9 3.8-3.6 4 .3.3.600.8.600 1.500v2.200c0 .2.1.500.6.400A8 8 0 0 0 8 .2z"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+<a class="designator" href="./" aria-label="fabio-claude-plugins: All plugins"><i></i><span>fabio-claude-plugins</span></a>
+<nav aria-label="Plugins"><a href="agents-progress/">agents-progress</a><a href="better-compact/">better-compact</a><a href="test-progress/">test-progress</a><a href="https://github.com/fabiopbarbieri/claude-plugins" aria-label="GitHub"><svg class="i solid" aria-hidden="true"><use href="#i-github"/></svg></a></nav>
+</div></header>
+<main id="main">
+<div class="masthead">
+<div class="tab"><span>marketplace</span></div>
+<div class="lead"><h1>Three Claude Code mods, one marketplace.</h1>
+<p class="sub">Live progress for subagents and for test suites, and compaction that follows a prompt the model writes itself. Each one has a page that shows the problem it exists for and how it solves it.</p></div>
+<dl class="boxes">
+<div><dt>Marketplace</dt><dd>fabio-claude-plugins</dd></div>
+<div><dt>By</dt><dd>Fabio Barbieri</dd></div>
+<div><dt>Standing</dt><dd>Independent of Anthropic</dd></div>
+<div><dt>License</dt><dd>MIT</dd></div>
+</dl>
+<div class="cmd"><pre id="add" tabindex="0" aria-label="Command that adds the marketplace" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b></pre><button class="btn" type="button" data-copy="#add" data-ok="Copied" data-sel="Press Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+</div>
+<section class="sector first"><div class="wrap">
+<div class="head"><h2>Pick a strip.</h2>
+<p class="lede">Add the marketplace once with the command above, then install the ones you want. The three share no code.</p></div>
+<div class="tower">
+<a class="strip" data-c="coral" href="agents-progress/"><div class="tab"><span>agents-progress</span></div><div class="body cells">
+<div><h2>See your subagents work.</h2></div>
+<div><p>A progress band above the prompt and a live pane of every subagent: model, effort, task progress, context, estimated cost and time.</p></div>
+<div class="go"><span><span class="lbl">Plugin</span><span class="val">agents-progress</span><span class="lbl" style="margin-top:10px">Docs</span><span class="val">English · Português</span><span class="lbl" style="margin-top:10px">Claude Code</span><span class="val">2.1.337+</span></span><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg></div>
+</div></a>
+<a class="strip" data-c="violet" href="better-compact/"><div class="tab"><span>better-compact</span></div><div class="body cells">
+<div><h2>Before compacting, the model writes what matters.</h2></div>
+<div><p>Automatic compaction follows a directed prompt, written by the model itself from the whole conversation, instead of the generic summary.</p></div>
+<div class="go"><span><span class="lbl">Plugin</span><span class="val">better-compact</span><span class="lbl" style="margin-top:10px">Docs</span><span class="val">Português</span><span class="lbl" style="margin-top:10px">Claude Code</span><span class="val">tested on 2.1.352</span></span><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg></div>
+</div></a>
+<a class="strip" data-c="green" href="test-progress/"><div class="tab"><span>test-progress</span></div><div class="body cells">
+<div><h2>Your tests, live, inside Claude Code.</h2></div>
+<div><p>Test suites run in the background and a pane shows each module as it goes: JUnit, Karma, Playwright, pytest, RSpec and Rails.</p></div>
+<div class="go"><span><span class="lbl">Plugin</span><span class="val">test-progress</span><span class="lbl" style="margin-top:10px">Docs</span><span class="val">Português</span><span class="lbl" style="margin-top:10px">Claude Code</span><span class="val">2.1.296+</span></span><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg></div>
+</div></a>
+</div>
+<p class="note">The marketplace is named <code>fabio-claude-plugins</code>, not after the repository: Claude Code keeps names like <code>claude-plugins</code> for official marketplaces.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Claude Code mods by Fabio Barbieri. Independent of Anthropic.</span><a href="https://github.com/fabiopbarbieri/claude-plugins">Source on GitHub</a></div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

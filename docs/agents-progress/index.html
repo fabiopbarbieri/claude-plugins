@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agents-progress: see your subagents work</title>
+<meta name="description" content="A Claude Code mod: a progress band above the prompt and a live pane of every subagent, with model, effort, task progress, context, estimated cost and time.">
+<meta property="og:title" content="agents-progress: see your subagents work">
+<meta property="og:description" content="A Claude Code mod: a progress band above the prompt and a live pane of every subagent, with model, effort, task progress, context, estimated cost and time.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#131816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131816'/%3E%3Crect x='5' y='7' width='22' height='5' fill='%23f0906a'/%3E%3Crect x='5' y='14' width='22' height='5' fill='%23c5b4f4'/%3E%3Crect x='5' y='21' width='22' height='5' fill='%23a2d9ad'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root { --page: var(--coral); }</style>
+</head>
+<body>
+<!-- Direction contract: see the opening comment of ../index.html -->
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.6-5.4M19 4v4.5h-4.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M5 15V5h10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 13v4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-github" viewBox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.100a3 3 0 0 1 .8 2.100c0 3.1-1.9 3.8-3.6 4 .3.3.600.8.600 1.500v2.200c0 .2.1.500.6.400A8 8 0 0 0 8 .2z"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+<a class="designator" href="../" aria-label="fabio-claude-plugins: All plugins"><i></i><span>fabio-claude-plugins</span></a>
+<nav aria-label="Plugins"><a href="../agents-progress/" aria-current="page">agents-progress</a><a href="../better-compact/">better-compact</a><a href="../test-progress/">test-progress</a><a href="https://github.com/fabiopbarbieri/claude-plugins" aria-label="GitHub"><svg class="i solid" aria-hidden="true"><use href="#i-github"/></svg></a></nav>
+</div></header>
+<main id="main">
+<div class="masthead">
+<div class="tab"><span>agents-progress</span></div>
+<div class="lead"><h1>See your subagents work.</h1>
+<p class="sub">A Claude Code mod. A progress band above the prompt and a live pane of every subagent, with its model, effort, task progress, context, estimated cost and time.</p></div>
+<dl class="boxes">
+<div><dt>Mod</dt><dd><img src="../assets/img/agents-progress-icon.png" width="64" height="64" alt="agents-progress icon: a pixel crab above a progress bar"></dd></div>
+<div><dt>Requires</dt><dd>Claude Code 2.1.337+</dd></div>
+<div><dt>Surfaces</dt><dd>Terminal · desktop app</dd></div>
+<div><dt>Languages</dt><dd>EN · PT · RU</dd></div>
+</dl>
+<div class="cmd"><pre id="install" tabindex="0" aria-label="Install commands" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install agents-progress@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>agents-progress@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install" data-ok="Copied" data-sel="Press Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+</div>
+
+<section class="sector first" aria-labelledby="live"><div class="wrap">
+<div class="head"><h2 id="live">One delegated job, start to finish.</h2>
+<p class="lede">A sample flow replayed by this page: the plan, each subagent's own steps, and the results Claude accepts. In Claude Code the same three reports draw the band and the pane.</p></div>
+<div class="stack"><div class="board" data-sim="agents">
+<div class="board-head"><p class="say">Sample data, drawn by this page. <b>The real pane is further down.</b></p><div class="tools"><button class="btn quiet" type="button" data-act="toggle" data-pause="Pause" data-play="Play" data-step="Next step"><svg class="i " aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button><button class="btn quiet" type="button" data-act="replay"><svg class="i " aria-hidden="true"><use href="#i-retry"/></svg><span>Replay</span></button></div></div>
+<div class="stage"><noscript><p class="note">The replay needs JavaScript. The screenshots below show the same flow.</p></noscript></div>
+<p class="caption"><span class="k"></span><span class="x"></span></p>
+</div></div>
+</div></section>
+
+<section class="sector" aria-labelledby="why"><div class="wrap">
+<div class="head"><h2 id="why">Delegated work happens out of sight.</h2>
+<p class="lede">When Claude hands a job to subagents, each one runs in its own context, on its own model, on its own bill. The mod exists to put all of that where you are already looking: above the prompt and beside the chat.</p></div>
+<ul class="asks">
+<li><p class="q">How far along is it?</p><p class="a"><b>A step bar per run.</b> Each subagent reports its own steps, and the band counts the tasks Claude has accepted out of those planned.</p></li>
+<li><p class="q">Which model is on it?</p><p class="a"><b>Model, effort and a color per tier.</b> Fable, Opus, Sonnet or Haiku: you can read a whole crew at a glance.</p></li>
+<li><p class="q">How full is its context?</p><p class="a"><b>Context share and tokens,</b> live for every run, so you see one filling up before it ends.</p></li>
+<li><p class="q">What is it costing?</p><p class="a"><b>Estimated cost and time</b> per run, with totals for the whole session in the pane's header.</p></li>
+</ul>
+</div></section>
+
+<section class="sector sheet" aria-labelledby="how"><div class="wrap">
+<div class="head"><h2 id="how">How it gets there: two tools and one paragraph.</h2>
+<p class="lede">The mod does not guess progress from output. Claude and its subagents report it, through two small tools the mod registers in every session.</p></div>
+<ol class="steps">
+<li><span class="num" aria-hidden="true">1</span>
+<div><h3>Claude reports the plan</h3><p>Before it delegates, Claude loads the mod's skill and calls the <code>progress</code> tool with a title, the phase and the tasks. The band appears above the prompt.</p><p class="dim">Each task's title is reused word for word as the Agent description. That match is how the pane pairs a run with its planned task.</p></div>
+<div class="fig"><pre class="wire" tabindex="0"><span class="c">// the delegating session</span>
+<b>progress</b> { title: "Ship the CSV export", phase: "delegate", total: 5,
+  tasks: [
+    { title: "Map the export code paths", tier: "light" },
+    { title: "Design the CSV writer",     tier: "careful" },
+    <span class="c">… three more</span>
+  ] }</pre><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><div class="strip band" data-c="violet"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="body cells"><div><span class="lbl">Flow</span><span class="val">Ship the CSV export</span></div><div><span class="lbl">Accepted</span><span class="boxes-row"><i></i><i></i><i></i><i></i><i></i></span></div><div><span class="lbl">Tasks</span><span class="val">0/5</span></div><div><span class="lbl">Done</span><span class="val">0%</span></div><div><span class="lbl">Crew</span><span class="val">×5</span></div></div></div></div></li>
+<li><span class="num" aria-hidden="true">2</span>
+<div><h3>Every subagent is briefed to report its steps</h3><p>The mod adds one short paragraph to each subagent's prompt, asking it to report its own steps through the <code>step</code> tool: how many it planned, how many are done, and a note. The run's bar fills as it goes.</p><p class="dim">Each report is one more model request in the subagent. The <code>stepBrief</code> setting limits or turns off the brief.</p></div>
+<div class="fig"><pre class="wire prose" tabindex="0"><span class="c">// appended to the subagent's prompt</span>
+Report your progress with mcp__agents-progress__step: right after reading this brief, call it with total (your plan in 3 to 8 steps) and done: 0; call it again with the new done and a short note as each step finishes.
+
+<span class="c">// the subagent, a little later</span>
+<b>step</b> { done: 2, total: 5, note: "reading the size checks" }</pre><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><article class="strip run" data-c="coral" data-state="running"><div class="tab">3</div><div class="body"><div class="t"><span>Audit the upload limits</span><svg class="i st solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="m soft">Opus 5.5 xhigh</div><div class="s"><span class="boxes-row"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="pc">40% · 2/5</span><span class="nt soft">reading the size checks</span></div><div class="f soft">ctx 19% · 190k · ≈$0.35 · 2:20</div></div></article></div></li>
+<li><span class="num" aria-hidden="true">3</span>
+<div><h3>Claude reports what it accepts</h3><p>As Claude accepts each result, it reports it, and the band counts it. When the flow is reported finished, the band steps aside 10 seconds later.</p><p class="dim">A task counts when Claude has accepted the result, not when the subagent stops.</p></div>
+<div class="fig"><pre class="wire" tabindex="0"><b>progress</b> { done: 2 }
+<span class="c">… and once at the end</span>
+<b>progress</b> { done: 5, finished: true }</pre><svg class="i arrow" aria-hidden="true"><use href="#i-down"/></svg><div class="strip band" data-c="violet"><div class="tab"><svg class="i solid" aria-hidden="true"><use href="#i-dot"/></svg></div><div class="body cells"><div><span class="lbl">Flow</span><span class="val">Ship the CSV export</span></div><div><span class="lbl">Accepted</span><span class="boxes-row"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div><span class="lbl">Tasks</span><span class="val">2/5</span></div><div><span class="lbl">Done</span><span class="val">40%</span></div><div><span class="lbl">Crew</span><span class="val">×5</span></div></div></div></div></li>
+</ol>
+<p class="note">Runs that never call <code>step</code>, or work no one planned, still show in the pane: model, context fill (in grey), tokens, cost and time come from the engine itself.</p>
+</div></section>
+
+<section class="sector" aria-labelledby="real"><div class="wrap">
+<div class="head"><h2 id="real">In the terminal and in the desktop app.</h2>
+<p class="lede">The same rows, drawn as text in the terminal and as pictures in the Claude desktop app, where each run wears a pixel crab costumed for its tier.</p></div>
+<div class="stack">
+<figure class="shot"><div class="pan" tabindex="0" role="group" aria-label="Terminal screenshot, scrollable" data-pan="end"><img src="../assets/img/agents-progress-terminal.png" width="2539" height="1528" loading="lazy" alt="A terminal session: the agents pane docked on the right lists two running, two finished and one planned subagent, each with its model, effort, step bar, context share, tokens, cost and time; the progress band above the prompt reads Ship the CSV export, Tasks 2/5, 40%"></div><figcaption>Laid out from the mod's terminal output for a sample flow; the window around it is a mock-up.</figcaption></figure>
+<figure class="shot"><div class="pan" tabindex="0" role="group" aria-label="Desktop app screenshot, scrollable" data-pan="end"><img src="../assets/img/agents-progress-desktop-dark.png" width="2745" height="1290" loading="lazy" alt="A mock-up of the Claude desktop app: the agents pane on the right with a pixel crab per run, cost, tokens and time tiles, and the progress band above the reply field"></div><figcaption>The same flow in the mod's own desktop drawings; the app around them is a mock-up.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sector" aria-labelledby="tiers"><div class="wrap">
+<div class="head"><h2 id="tiers">A color per tier.</h2>
+<p class="lede">A run's tier picks its color, and in the desktop app its crab. An agent type named after a tier wins; otherwise the model decides.</p></div>
+<div class="legend">
+<div class="strip" data-c="violet"><div class="tab">fable</div><div class="body cells"><div><span class="lbl">Runs on</span><span class="val">Fable</span></div><div><span class="lbl">When</span><span class="val" style="font-weight:400">Any effort</span></div><div><span class="lbl">Color</span><span class="val">Violet</span></div></div></div>
+<div class="strip" data-c="coral"><div class="tab">heavy</div><div class="body cells"><div><span class="lbl">Runs on</span><span class="val">Opus</span></div><div><span class="lbl">When</span><span class="val" style="font-weight:400">At xhigh or max effort</span></div><div><span class="lbl">Color</span><span class="val">Orange</span></div></div></div>
+<div class="strip" data-c="buff"><div class="tab">careful</div><div class="body cells"><div><span class="lbl">Runs on</span><span class="val">Opus</span></div><div><span class="lbl">When</span><span class="val" style="font-weight:400">Below xhigh</span></div><div><span class="lbl">Color</span><span class="val">Amber</span></div></div></div>
+<div class="strip" data-c="blue"><div class="tab">medium</div><div class="body cells"><div><span class="lbl">Runs on</span><span class="val">Sonnet</span></div><div><span class="lbl">When</span><span class="val" style="font-weight:400">Any effort</span></div><div><span class="lbl">Color</span><span class="val">Blue</span></div></div></div>
+<div class="strip" data-c="green"><div class="tab">light</div><div class="body cells"><div><span class="lbl">Runs on</span><span class="val">Haiku</span></div><div><span class="lbl">When</span><span class="val" style="font-weight:400">Any effort</span></div><div><span class="lbl">Color</span><span class="val">Green</span></div></div></div>
+</div>
+<p class="note">With the <code>heavyEffort</code> setting on, a run that matches a task planned <code>heavy</code> runs each model request at xhigh effort (max stays max). It is off by default, stands aside while <code>CLAUDE_CODE_EFFORT_LEVEL</code> forces one level, and otherwise the mod sets no model or effort.</p>
+</div></section>
+
+<section class="sector" aria-labelledby="pane"><div class="wrap">
+<div class="head"><h2 id="pane">A pane you can leave alone.</h2>
+<p class="lede"><code>/agents-info</code> toggles it, even mid-turn. It also opens by itself when a subagent starts, once per busy spell or reported flow, so closing it sticks until then.</p></div>
+<div class="points">
+<div><h3>Workflow runs fold</h3><p>A run of the Workflow tool is one row named after the workflow, with its agents answered out of started as the bar. Open it to see each agent. The band counts the run once.</p></div>
+<div><h3>Nested runs indent</h3><p>A run that another subagent started sits right under it, indented.</p></div>
+<div><h3>Transcripts one press away</h3><p>In the terminal, pressing a run's title puts its transcript in the main view; pressing again brings the main conversation back.</p></div>
+<div><h3>Full screen when you want it</h3><p>In the terminal's fullscreen mode, <code>/agents-info full</code> opens the pane across the whole terminal, with a wider bar and a short answer preview for finished runs.</p></div>
+<div><h3>Waiting and idle are flagged</h3><p>Running subagents that wait on approval or sit idle are marked, so a stalled run does not look like a busy one.</p></div>
+<div><h3>Cost is an estimate</h3><p>When the engine reports an agent's cost ledger the pane uses it; otherwise it falls back to token counts and a price table. It is not a bill.</p></div>
+</div>
+<table class="ledger"><caption>Keys, with the pane focused</caption>
+<thead><tr><th>Key</th><th>Does</th><th>Where</th></tr></thead><tbody>
+<tr><td><kbd>c</kbd></td><td>Collapse or expand the pane</td><td data-l="Where">Terminal and desktop</td></tr>
+<tr><td><kbd>f</kbd></td><td>Fold or unfold the finished runs</td><td data-l="Where">Terminal and desktop</td></tr>
+<tr><td><kbd>e</kbd></td><td>Open or close the earlier finished runs</td><td data-l="Where">Terminal and desktop</td></tr>
+<tr><td><kbd>s</kbd></td><td>Simple view: each run keeps only its name and bar</td><td data-l="Where">Terminal</td></tr>
+<tr><td><kbd>m</kbd></td><td>Back to the main conversation</td><td data-l="Where">Terminal</td></tr>
+<tr><td><kbd>y</kbd></td><td>Copy a plain-text summary of the runs</td><td data-l="Where">Terminal</td></tr>
+<tr><td><kbd>?</kbd></td><td>List these keys</td><td data-l="Where">Terminal</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close the pane</td><td data-l="Where">Terminal and desktop</td></tr>
+</tbody></table>
+<table class="ledger"><caption>Settings, in <code>/config</code></caption>
+<thead><tr><th>Setting</th><th>Values</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td>language</td><td data-l="Values"><code>auto</code> <code>en</code> <code>pt</code> <code>ru</code></td><td data-l="Default"><code>auto</code></td><td>The pane's language. <code>auto</code> follows Claude Code's language setting, then the system locale.</td></tr>
+<tr><td>stepBrief</td><td data-l="Values"><code>on</code> <code>agents</code> <code>off</code></td><td data-l="Default"><code>on</code></td><td><code>on</code> briefs every subagent, a workflow's agents included. <code>agents</code> briefs only those the Agent tool starts. <code>off</code> leaves every prompt as written.</td></tr>
+<tr><td>heavyEffort</td><td data-l="Values"><code>on</code> <code>off</code></td><td data-l="Default"><code>off</code></td><td><code>on</code> runs the subagents of tasks planned <code>heavy</code> at xhigh effort, which costs more tokens per request.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="close" aria-labelledby="get"><div class="wrap">
+<h2 id="get">Put the crew on screen.</h2>
+<div class="cmd"><pre id="install2" tabindex="0" aria-label="Install commands" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install agents-progress@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
+<span class="p">$ </span>claude plugin install <b>agents-progress@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install2" data-ok="Copied" data-sel="Press Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<p class="req">Claude Code 2.1.337 or later. The desktop app has no <code>/plugin</code> command: install from a terminal, and the mod loads in the app's local sessions too. Settings are optional.</p>
+<p class="links"><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/agents-progress#readme"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>README</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/agents-progress/README.pt-BR.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>README em português</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/agents-progress/CHANGELOG.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Changelog</a><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/agents-progress#moving-from-the-old-repository"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Moving from the old repository</a><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/agents-progress"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Source</a></p>
+<p class="req">MIT. Forked from savvy-progress by johnnyvizz.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Claude Code mods by Fabio Barbieri. Independent of Anthropic.</span><a href="https://github.com/fabiopbarbieri/claude-plugins">Source on GitHub</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
