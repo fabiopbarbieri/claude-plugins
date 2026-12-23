@@ -2,7 +2,7 @@
 
 Mod do Claude Code: em vez do resumo genérico, a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa (fork com a conversa inteira, sem ferramentas). O prompt cobre papel e objetivo, ordens em vigor, regras literais, decisões, situação com números, agentes e processos, caminhos, erros, pergunta pendente e próximos passos.
 
-> **Preview.** O mod é novo e tem limites conhecidos, listados em [Limites](#limites).
+> **Aposentado em 23/12/2026.** Prefira a compactação nativa do Claude Code: ela já compacta sozinha e deixa você dizer o que o resumo deve guardar, numa seção `# Compact instructions` do CLAUDE.md. O mod não terá versões novas. Quem já o usa pode continuar, com os [limites](#limites) conhecidos, ou [desinstalar](#desinstalar).
 
 ## Instalação
 
@@ -18,6 +18,14 @@ Quem usa o mod antigo, `compactar-com-prompt@mods-locais`, deve desinstalá-lo a
 ```bash
 claude plugin uninstall compactar-com-prompt@mods-locais --scope local
 ```
+
+## Desinstalar
+
+```bash
+claude plugin uninstall better-compact@fabio-claude-plugins
+```
+
+Use o mesmo escopo da instalação, por exemplo com `--scope local`. Depois, rode `/reload-plugins` nas sessões abertas ou reinicie-as.
 
 ## Como funciona
 

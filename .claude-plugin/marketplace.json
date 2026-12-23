@@ -1,6 +1,6 @@
 {
   "name": "fabio-claude-plugins",
-  "description": "Claude Code mods by Fabio Barbieri: live progress for subagents and test suites, and directed compaction.",
+  "description": "Claude Code mods by Fabio Barbieri: live progress for subagents and test suites.",
   "owner": {
     "name": "Fabio Barbieri"
   },
@@ -13,7 +13,7 @@
     {
       "name": "better-compact",
       "source": "./plugins/better-compact",
-      "description": "Preview. Compactação com um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico."
+      "description": "Aposentado: prefira a compactação nativa do Claude Code. Compactação com um prompt direcionado, escrito pelo próprio modelo, em vez do resumo genérico."
     },
     {
       "name": "test-progress",

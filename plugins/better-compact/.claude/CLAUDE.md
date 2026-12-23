@@ -4,6 +4,8 @@ Guidance for Claude Code in `plugins/better-compact`. Commands run from this fol
 
 better-compact is a Claude Code mod: automatic compaction uses a directed prompt that the model writes itself (`$.model.fork`), instead of the generic summary. The README is the source of truth for behaviour, options and limits; keep it in step with every behaviour change. User-facing text (README, changelog, mod messages, fork prompt) is in pt-BR; identifiers are in Portuguese too.
 
+Retired on 2026-12-23 in favour of Claude Code's native compaction: no new features and no new releases. Keep this folder, the catalog entry and the tags, because existing installs and links depend on them.
+
 ## Layout
 
 - `hooks/register.ts`: hooks (`turn.complete`, `session.compact`, `session.load`, `turn.start`), the `/better-compact` command and the fork.

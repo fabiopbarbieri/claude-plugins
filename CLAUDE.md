@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A Claude Code marketplace with three mods: `plugins/agents-progress` (guide: [its CLAUDE.md](plugins/agents-progress/.claude/CLAUDE.md)), `plugins/better-compact` (guide: [its CLAUDE.md](plugins/better-compact/.claude/CLAUDE.md)) and `plugins/test-progress` (guide: [its CONTRIBUTING.md](plugins/test-progress/CONTRIBUTING.md), in Portuguese). They share no code. Run a plugin's commands from its folder.
+A Claude Code marketplace with three mods: `plugins/agents-progress` (guide: [its CLAUDE.md](plugins/agents-progress/.claude/CLAUDE.md)), `plugins/better-compact` (retired, kept for existing installs; guide: [its CLAUDE.md](plugins/better-compact/.claude/CLAUDE.md)) and `plugins/test-progress` (guide: [its CONTRIBUTING.md](plugins/test-progress/CONTRIBUTING.md), in Portuguese). They share no code. Run a plugin's commands from its folder.
 
 ## Names that installs depend on
 

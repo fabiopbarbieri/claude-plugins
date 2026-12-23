@@ -6,7 +6,7 @@ Mudanças notáveis do better-compact. O projeto segue o [Semantic Versioning](h
 
 ### Alterado
 
-- O mod passa a ser apresentado como preview no README, no catálogo do marketplace e no site.
+- O mod está aposentado em favor da compactação nativa do Claude Code e não terá versões novas. O README, o catálogo do marketplace e o site dizem isso. O comportamento não muda para quem já o instalou.
 
 ## [0.1.1] - 2026-12-22
 

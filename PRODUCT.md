@@ -21,7 +21,7 @@ Developers who already use Claude Code in a terminal or the desktop app, arrivin
 Three independent Claude Code mods in one marketplace, `fabio-claude-plugins`. The site gives each one a page that states the problem it exists for and shows the mechanism that solves it, ending in the install command.
 
 - agents-progress: see subagents work. A progress band above the prompt and a live pane of every subagent.
-- better-compact: automatic compaction uses a directed prompt the model writes itself, instead of the generic summary.
+- better-compact (retired): automatic compaction uses a directed prompt the model writes itself, instead of the generic summary.
 - test-progress: test suites run in the background and report progress per module in a pane.
 
 ## Positioning
@@ -35,7 +35,7 @@ Terminal sessions, long delegated work, long test suites, long conversations tha
 ## Capabilities and Constraints
 
 - Facts come from each plugin's README, which is the source of truth; the site must not claim more.
-- better-compact: in preview. The `precompute` to `auto` path is unproven in practice; tested on Claude Code 2.1.352 only.
+- better-compact: retired on 2026-12-23 in favour of Claude Code's native compaction. Its page stays as a record and ends in the uninstall command. The `precompute` to `auto` path is unproven in practice; tested on Claude Code 2.1.352 only.
 - test-progress: 100% does not prove success; the plugin installs no runners.
 - agents-progress: cost is an estimate.
 - Versions are not hardcoded on the site, except engine floors the READMEs state.
