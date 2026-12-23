@@ -124,13 +124,13 @@ Corners are 2px on strips and buttons, 3px on boards. Fields inside a strip are 
 ## Components
 
 - **Strip**: tab plus body; the body is cells of label over value. Colour comes from `data-c`.
-- **Masthead**: one giant strip in the page colour: side tab, title, an optional one-sentence summary, a column of boxed fields, and the install command as the last row with Copy.
+- **Masthead**: one giant strip in the page colour: side tab, title, an optional one-sentence summary, a column of boxed fields, and the install command as the last row with Copy. A retired plugin's page drops that row and closes with the uninstall command.
 - **Board**: a recessed rack holding a live demo. It renders a poster state first and then plays; it pauses off screen, has a Pause control, and under reduced motion becomes a step-through. A caption names the mechanism step each event belongs to.
 - **Step boxes**: small progress is ticked box by box with a red pen stroke. Large counts use a ruled scale filled with ink; an unknown total is hatched.
 - **A failed strip is cocked**: offset sideways out of its bay.
 - **Steps**: an ordered list on the sheet; each item is a circled pen numeral, text, and a figure made of a code block and the strip it produces.
 - **Ledger**: a table whose rows are strips; the first column is the key in the page colour.
-- **Stamp**: a release state such as Preview, set in B612 Mono capitals, paper colour on an ink block, beside the value it qualifies.
+- **Stamp**: a release state such as Aposentado, set in B612 Mono capitals, paper colour on an ink block, beside the value it qualifies.
 - **Icons**: one authored SVG set at 1.75 stroke, shared through a sprite in each page.
 
 ## Do's and Don'ts

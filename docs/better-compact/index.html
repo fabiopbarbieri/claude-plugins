@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>better-compact: compactação com um prompt escrito pelo modelo</title>
-<meta name="description" content="Mod do Claude Code: a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa, em vez do resumo genérico.">
+<meta name="description" content="Mod aposentado do Claude Code: a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa, em vez do resumo genérico.">
 <meta property="og:title" content="better-compact: compactação com um prompt escrito pelo modelo">
-<meta property="og:description" content="Mod do Claude Code: a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa, em vez do resumo genérico.">
+<meta property="og:description" content="Mod aposentado do Claude Code: a compactação automática usa um prompt direcionado, escrito pelo próprio modelo a partir da conversa, em vez do resumo genérico.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#131816">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23131816'/%3E%3Crect x='5' y='7' width='22' height='5' fill='%23f0906a'/%3E%3Crect x='5' y='14' width='22' height='5' fill='%23c5b4f4'/%3E%3Crect x='5' y='21' width='22' height='5' fill='%23a2d9ad'/%3E%3C/svg%3E">
@@ -43,13 +43,11 @@
 <div class="tab"><span>better-compact</span></div>
 <div class="lead"><h1>Antes de compactar, o modelo escreve o que importa.</h1></div>
 <dl class="boxes">
-<div><dt>Estado</dt><dd><span class="stamp">Preview</span> <a href="#limits">o que falta provar</a></dd></div>
+<div><dt>Estado</dt><dd><span class="stamp">Aposentado</span> <a href="#get">o que usar no lugar</a></dd></div>
 <div><dt>Testado em</dt><dd>Claude Code 2.1.352</dd></div>
 <div><dt>Comando</dt><dd>/better-compact</dd></div>
 <div><dt>Idioma</dt><dd>Português (Brasil)</dd></div>
 </dl>
-<div class="cmd"><pre id="install" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install better-compact@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
-<span class="p">$ </span>claude plugin install <b>better-compact@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
 </div>
 
 <section class="sector first" aria-labelledby="live"><div class="wrap">
@@ -153,10 +151,10 @@ Seja direto e específico: nomes, números e caminhos exatos valem mais que desc
 </div></section>
 
 <section class="close" aria-labelledby="get"><div class="wrap">
-<h2 id="get">Instale antes da próxima compactação.</h2>
-<div class="cmd"><pre id="install2" tabindex="0" aria-label="Comandos de instalação" data-text="claude plugin marketplace add fabiopbarbieri/claude-plugins&#10;claude plugin install better-compact@fabio-claude-plugins"><span class="p">$ </span>claude plugin marketplace add <b>fabiopbarbieri/claude-plugins</b>
-<span class="p">$ </span>claude plugin install <b>better-compact@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#install2" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
-<p class="req">Para instalar só num projeto, rode o <code>install</code> dentro da pasta dele com <code>--scope local</code>. Quem usa o mod antigo, <code>compactar-com-prompt@mods-locais</code>, deve desinstalá-lo antes, no mesmo escopo: com os dois ligados, ambos agem na mesma compactação.</p>
+<h2 id="get">Prefira a compactação nativa.</h2>
+<p class="req">O better-compact está aposentado desde 23/12/2026 e não terá versões novas. O Claude Code já compacta sozinho e deixa você dizer o que o resumo deve guardar, numa seção <code># Compact instructions</code> do CLAUDE.md. Quem já usa o mod pode continuar. Para sair:</p>
+<div class="cmd"><pre id="uninstall" tabindex="0" aria-label="Comando de desinstalação" data-text="claude plugin uninstall better-compact@fabio-claude-plugins"><span class="p">$ </span>claude plugin uninstall <b>better-compact@fabio-claude-plugins</b></pre><button class="btn" type="button" data-copy="#uninstall" data-ok="Copiado" data-sel="Aperte Ctrl+C"><svg class="i " aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+<p class="req">Use o mesmo escopo da instalação, por exemplo com <code>--scope local</code>. Depois, rode <code>/reload-plugins</code> nas sessões abertas ou reinicie-as.</p>
 <p class="links"><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/better-compact#readme"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>README</a><a href="https://github.com/fabiopbarbieri/claude-plugins/blob/main/plugins/better-compact/CHANGELOG.md"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Changelog</a><a href="https://github.com/fabiopbarbieri/claude-plugins/tree/main/plugins/better-compact"><svg class="i " aria-hidden="true"><use href="#i-arrow"/></svg>Código</a></p>
 <p class="req">Licença MIT.</p>
 </div></section>
