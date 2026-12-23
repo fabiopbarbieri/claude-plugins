@@ -13,7 +13,6 @@ body:
       label: Plugin
       options:
         - agents-progress
-        - better-compact
         - test-progress
         - Repositório ou marketplace
     validations:
